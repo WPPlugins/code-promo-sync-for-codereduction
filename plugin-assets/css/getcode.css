@@ -1,0 +1,143 @@
+.promo-card {
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+.active .promo-card {
+    border: 1px solid var(--cps-active-border-color);
+    background: var(--cps-active-bg-color);;
+}
+.inactive .promo-card {
+    border: 1px solid var(--cps-inactive-border-color);
+    background: var(--cps-inactive-bg-color);;
+}
+
+.promo-header {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+}
+.active .promo-header {
+    border-bottom: 1px solid var(--cps-active-border-color);
+}
+.inactive .promo-header {
+    border-bottom: 1px solid var(--cps-inactive-border-color);
+}
+
+.promo-discount {
+    border-radius: 5%;
+    width: 50px;
+    min-width: 50px;
+    max-width: 50px;
+    height: 50px;
+    min-height: 50px;
+    max-height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+    margin-right: 10px;
+    padding: 10px;
+}
+
+.active .promo-discount {
+    background: var(--cps-active-ico-bg-color);
+    color: var(--cps-active-ico-text-color);
+}
+.inactive .promo-discount {
+    background: var(--cps-inactive-ico-bg-color);
+    color: var(--cps-inactive-ico-text-color);
+}
+
+.promo-title {
+    font-size: 16px;
+    font-weight: bold;
+}
+.active .promo-title {
+    color: var(--cps-active-title-color);
+}
+.inactive .promo-title {
+    color: var(--cps-inactive-title-color);
+}
+
+.promo-body {
+    padding: 0 10px;
+    font-size: 14px;
+}
+.active .promo-body {
+    color: var(--cps-active-text-color);
+}
+.inactive .promo-body {
+    color: var(--cps-inactive-text-color);
+}
+
+.promo-expiry {
+    font-size: 12px;
+    margin-top: 10px;
+}
+.active .promo-expiry {
+    color: var(--cps-active-text-expire-color);
+}
+.inactive .promo-expiry {
+    color: var(--cps-inactive-text-expire-color);
+}
+
+.promo-footer {
+    padding: 10px;
+    text-align: right;
+}
+
+.promo-button {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+.active .promo-button {
+    background: var(--cps-active-button-bg-color);
+    color: var(--cps-active-button-text-color);
+}
+.inactive .promo-button {
+    background: var(--cps-inactive-button-bg-color);
+    color: var(--cps-inactive-button-text-color);
+}
+
+.active .promo-button:hover {
+    background: var(--cps-active-button-bg-color-hover);
+    color: var(--cps-active-button-text-color-hover);
+}
+.inactive .promo-button:hover {
+    background: var(--cps-inactive-button-bg-color-hover);
+    color: var(--cps-inactive-button-text-color-hover);
+}
+
+
+.brand-category-links {
+    list-style: none;
+    padding: 0;
+}
+.brand-category-links li {
+    margin: 5px;
+    display: inline-flex;
+}
+.brand-category-links a {
+    text-decoration: none;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    background: var(--cps-categorie-bg-color);
+    color: var(--cps-categorie-text-color);
+}
+.brand-category-links a:hover {
+    background: var(--cps-categorie-bg-color-hover);
+    color: var(--cps-categorie-text-color-hover);
+    
+}
