@@ -118,19 +118,24 @@ function cpsfc_upsert_coupons($coupons, $brand_id) {
         // $existing_post = get_page_by_title($coupon['title'], OBJECT, 'coupon');
 
         $args = array(
-            'post_type' => 'coupon',  
-            'post_title' => $coupon['title'],
+            'post_type'      => 'coupon',
             'posts_per_page' => 1,
+            's'              => $coupon['title'],
         );
         $query = new WP_Query($args);
-        
+
+        $existing_post = false;
         if ($query->have_posts()) {
-            $query->the_post();
-            $existing_post = $post;
+            while ($query->have_posts()) {
+                $query->the_post();
+                if (get_the_title() === $coupon['title']) {
+                    $existing_post = $post; // Post correspondant trouvé.
+                    break;
+                }
+            }
             wp_reset_postdata();
-        } else {
-            $existing_post = false;
         }
+ 
 
         $post_data = [
             'post_type' => 'coupon',

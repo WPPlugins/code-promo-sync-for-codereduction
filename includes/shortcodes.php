@@ -10,7 +10,7 @@ function cpsfc_render_codes_shortcode($atts) {
     $brand_slug = get_query_var('brand_slug');
     
     if (!$brand_slug) {
-        return '<p>Marque non spécifiée.</p>';
+        return '<p>' . __('Marque non spécifiée.', 'code-promo-sync-for-codereduction') . '</p>';
     }
     
     // Trouver l'ID de la marque en fonction du slug
@@ -23,7 +23,7 @@ function cpsfc_render_codes_shortcode($atts) {
     
     
     if (empty($marque)) {
-        return '<p>Marque non trouvée.</p>';
+        return '<p>' . __('Marque non trouvée.', 'code-promo-sync-for-codereduction') . '</p>';
     }
 
     $marque_id = get_post_meta($marque[0]->ID, 'api_id', true);
@@ -41,7 +41,7 @@ function cpsfc_render_codes_shortcode($atts) {
     ]);
 
     if (empty($coupons)) {
-        return '<p>Aucun code promo disponible pour cette marque.</p>';
+        return '<p>' . __('Aucun code promo disponible pour cette marque.', 'code-promo-sync-for-codereduction') . '</p>';
     }
 
     $coupons_active = get_posts([
@@ -79,7 +79,7 @@ function cpsfc_render_codes_shortcode($atts) {
 
     ob_start();
     if (empty($coupons_active)) {
-        echo '<p>Aucun code promo valide pour cette marque.</p>';
+        echo '<p>' . __('Aucun code promo valide pour cette marque.', 'code-promo-sync-for-codereduction') . '</p>';
     }else{
         echo '<div class="codes-promo active">';
         foreach ($coupons_active as $coupon) {
@@ -88,7 +88,7 @@ function cpsfc_render_codes_shortcode($atts) {
         echo '</div>';
     }
     if (!empty($coupons_inactive)) {
-        echo '<p>Essayez ces codes promo, certains peuvent toujours fonctionner.</p>';
+        echo '<p>' . __('Essayez ces codes promo, certains peuvent toujours fonctionner.', 'code-promo-sync-for-codereduction') . '</p>';
         echo '<div class="codes-promo inactive">';
         foreach ($coupons_inactive as $coupon) {
             cpsfc_getCouponHtml($coupon);
@@ -128,12 +128,12 @@ function cpsfc_getCouponHtml($coupon) {
         echo '        <p>' . esc_html($description) . '</p>';
         }
         if(!empty($date_expiry)){
-            echo '        <p class="promo-expiry">Expire le : ' . esc_html(gmdate('d/m/Y', strtotime($date_expiry))) . '</p>';
+            echo '        <p class="promo-expiry">' . __('Expire le :', 'code-promo-sync-for-codereduction') . ' ' . esc_html(gmdate(__('d/m/Y', 'code-promo-sync-for-codereduction'), strtotime($date_expiry))) . '</p>';
         }
         echo '    </div>';
     }
     echo '    <div class="promo-footer" id="code-' . esc_html($coupon->ID) . '">';
-    echo '        <button class="promo-button getcode-btn" data-id="' . esc_html($coupon->ID) . '">Voir le code</button>';
+    echo '        <button class="promo-button getcode-btn" data-id="' . esc_html($coupon->ID) . '">' . __('Voir le code', 'code-promo-sync-for-codereduction') . '</button>';
     echo '    </div>';
     echo '</div>';
     
@@ -208,7 +208,7 @@ function cpsfc_render_search_shortcode() {
     ob_start();
     ?>
     <div class="cps-search-container">
-        <input type="text" class="cps-search-input" placeholder="Rechercher une marque..." />
+        <input type="text" class="cps-search-input" placeholder="<?php _e('Rechercher une marque...', 'code-promo-sync-for-codereduction'); ?>" />
         <ul class="cps-search-results"></ul>
     </div>
     <?php 
@@ -236,7 +236,7 @@ function cpsfc_render_brand_categories_shortcode($atts) {
     $brand_slug = get_query_var('brand_slug');
     
     if (!$brand_slug) {
-        return '<p>Marque non spécifiée.</p>';
+        return '<p>' . __('Marque non spécifiée.', 'code-promo-sync-for-codereduction') . '</p>';
     }
 
     // Trouver l'ID de la marque en fonction du slug
@@ -248,14 +248,14 @@ function cpsfc_render_brand_categories_shortcode($atts) {
     ]);
 
     if (empty($marque)) {
-        return '<p>Marque non trouvée.</p>';
+        return '<p>' . __('Marque non trouvée.', 'code-promo-sync-for-codereduction') . '</p>';
     }
 
     // Récupérer les catégories associées
     $terms = get_the_terms($marque[0]->ID, 'cpsfc_brand_category');
 
     if (empty($terms) || is_wp_error($terms)) {
-        return '<p>Aucune catégorie associée à cette marque.</p>';
+        return '<p>' . __('Aucune catégorie associée à cette marque.', 'code-promo-sync-for-codereduction') . '</p>';
     }
 
     // Construire le HTML pour afficher les catégories
@@ -301,7 +301,7 @@ function cpsfc_render_description_shortcode($atts) {
     $brand_slug = get_query_var('brand_slug');
     
     if (!$brand_slug) {
-        return '<p>Marque non spécifiée.</p>';
+        return '<p>' . __('Marque non spécifiée.', 'code-promo-sync-for-codereduction') . '</p>';
     }
     
     // Trouver l'ID de la marque en fonction du slug
@@ -314,7 +314,7 @@ function cpsfc_render_description_shortcode($atts) {
     
     
     if (empty($marque)) {
-        return '<p>Marque non trouvée.</p>';
+        return '<p>' . __('Marque non trouvée.', 'code-promo-sync-for-codereduction') . '</p>';
     }
 
     $description = get_post_meta($marque[0]->ID, 'brand_description', true);
@@ -332,7 +332,7 @@ function cpsfc_render_logo_shortcode($atts) {
     $brand_slug = get_query_var('brand_slug');
     
     if (!$brand_slug) {
-        return '<p>Marque non spécifiée.</p>';
+        return '<p>' . __('Marque non spécifiée.', 'code-promo-sync-for-codereduction') . '</p>';
     }
     
     // Trouver l'ID de la marque en fonction du slug
@@ -352,7 +352,7 @@ function cpsfc_render_logo_shortcode($atts) {
 
     $return = '';
     if(isset($logo) && !empty($logo)){
-        $return = "<img src='" . esc_url($logo) . "' alt='code promo " . esc_attr($marque[0]->post_title) . "' />";
+        $return = "<img src='" . esc_url($logo) . "' alt='" . __("code promo", 'code-promo-sync-for-codereduction') . " " . esc_attr($marque[0]->post_title) . "' />";
     }
 
     return $return;

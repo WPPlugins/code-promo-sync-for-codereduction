@@ -1,11 +1,13 @@
 <?php
-/*
-Plugin Name: Code Promo Sync for Codereduction
-Description: Synchronisez vos marques et codes promo avec l'API de codereduction.promo
-Version: 1.0
-License: GPLv2 or later
-Author: <a target="_blank" href="https://lespinsdessables.com">Les Pins des Sables</a>
-*/
+/**
+ * Plugin Name: Code Promo Sync for Codereduction
+ * Description: Synchronisez vos marques et codes promo avec l'API de codereduction.promo
+ * Version: 1.1
+ * License: GPLv2 or later
+ * Author: <a target="_blank" href="https://lespinsdessables.com">Les Pins des Sables</a>
+ * Text Domain: code-promo-sync-for-codereduction
+ * Domain Path: /languages
+ */
 
 // Bloquer l'accès direct
 if (!defined('ABSPATH')) {
@@ -52,6 +54,16 @@ function cpsfc_deactivate_plugin() {
         wp_unschedule_event($timestamp, 'cpsfc_daily_sync');
     }
 
+    // Suppression des métadonnées associées aux marques
+    $wpdb->query(
+        $wpdb->prepare(
+            "DELETE pm FROM {$wpdb->postmeta} pm
+                INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
+                WHERE p.post_type = %s",
+            'cpsfc_marque'
+        )
+    );
+
     // Suppression des marques
     $wpdb->query(
         $wpdb->prepare(
@@ -60,13 +72,13 @@ function cpsfc_deactivate_plugin() {
         )
     );
 
-    // Suppression des métadonnées associées aux marques
+    // Suppression des métadonnées associées aux coupons
     $wpdb->query(
         $wpdb->prepare(
             "DELETE pm FROM {$wpdb->postmeta} pm
-             INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
-             WHERE p.post_type = %s",
-            'cpsfc_marque'
+                INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
+                WHERE p.post_type = %s",
+            'coupon'
         )
     );
 
@@ -74,16 +86,6 @@ function cpsfc_deactivate_plugin() {
     $wpdb->query(
         $wpdb->prepare(
             "DELETE FROM {$wpdb->posts} WHERE post_type = %s",
-            'coupon'
-        )
-    );
-
-    // Suppression des métadonnées associées aux coupons
-    $wpdb->query(
-        $wpdb->prepare(
-            "DELETE pm FROM {$wpdb->postmeta} pm
-             INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
-             WHERE p.post_type = %s",
             'coupon'
         )
     );
@@ -149,6 +151,22 @@ function cpsfc_deactivate_plugin() {
 }
 register_deactivation_hook(__FILE__, 'cpsfc_deactivate_plugin');
 
+function cpsfc_init() {
+    $locale = determine_locale();
+    $textdomain = 'code-promo-sync-for-codereduction';
+    $lang_path = plugin_dir_path(__FILE__) . 'languages/';
+    $generic_file = $lang_path . $textdomain . '-' . substr($locale, 0, 2) . '.mo';
+    $specific_file = $lang_path . $textdomain . '-' . $locale . '.mo';
+    if (file_exists($specific_file)) {
+        load_textdomain($textdomain, $specific_file);
+    } elseif (file_exists($generic_file)) {
+        load_textdomain($textdomain, $generic_file);
+    }
+    // $plugin_rel_path = dirname(plugin_basename(__FILE__)) . '/languages/';
+    // load_plugin_textdomain( 'code-promo-sync-for-codereduction', false, $plugin_rel_path );
+}
+add_action('plugins_loaded', 'cpsfc_init');
+
 //alert suppression des données lors de la désactivation du plugin
 add_action('admin_enqueue_scripts', function ($hook) {
     if ($hook === 'plugins.php') {
@@ -173,8 +191,8 @@ function cpsfc_add_admin_menu() {
 
     add_submenu_page(
         'cpsfc_main_menu',
-        'Mode d\'emploi',
-        'Mode d\'emploi',
+        __('Mode d\'emploi', 'code-promo-sync-for-codereduction'),
+        __('Mode d\'emploi', 'code-promo-sync-for-codereduction'),
         'manage_options',
         'cpsfc_main_menu',
         'cpsfc_render_instructions_page'
@@ -182,8 +200,8 @@ function cpsfc_add_admin_menu() {
     
     add_submenu_page(
         'cpsfc_main_menu',
-        'Configuration',
-        'Configuration',
+        __('Configuration', 'code-promo-sync-for-codereduction'),
+        __('Configuration', 'code-promo-sync-for-codereduction'),
         'manage_options',
         'cpsfc_configuration',
         'cpsfc_render_settings_page'
@@ -192,8 +210,8 @@ function cpsfc_add_admin_menu() {
     if ($api_credentials_set) {
         add_submenu_page(
             'cpsfc_main_menu',
-            'Suivi des Synchronisations',
-            'Suivi des Synchronisations',
+            __('Suivi des Synchronisations', 'code-promo-sync-for-codereduction'),
+            __('Suivi des Synchronisations', 'code-promo-sync-for-codereduction'),
             'manage_options',
             'cpsfc_sync_monitor',
             'cpsfc_render_sync_monitor_page'
@@ -201,8 +219,8 @@ function cpsfc_add_admin_menu() {
 
         add_submenu_page(
             'cpsfc_main_menu',
-            'Liste des Marques',
-            'Liste des Marques',
+            __('Liste des Marques', 'code-promo-sync-for-codereduction'),
+            __('Liste des Marques', 'code-promo-sync-for-codereduction'),
             'manage_options',
             'cpsfc_brands_list',
             'cpsfc_render_brands_page'
@@ -225,7 +243,7 @@ add_action('init', 'cpsfc_register_shortcodes');
 //Gestion des routes marques
 add_action('init', 'cpsfc_add_brand_rewrite_rules');
 function cpsfc_add_brand_rewrite_rules() {
-    $brand_slug = get_option('cpsfc_brand_slug', 'code-promo');
+    $brand_slug = get_option('cpsfc_brand_slug', __('code-promo', 'code-promo-sync-for-codereduction'));
     $brand_page_id = get_option('cpsfc_brand_page_id');
 
     // Règle de réécriture pour le slug des marques
@@ -243,7 +261,7 @@ function cpsfc_add_brand_rewrite_rules() {
         $slug = $matches[1];
 
         // Si le slug commence par le slug des catégories, ne pas rediriger
-        $categorie_slug = get_option('cpsfc_categorie_slug', 'code-promo/categorie');
+        $categorie_slug = get_option('cpsfc_categorie_slug', __('code-promo/categorie', 'code-promo-sync-for-codereduction'));
         if (strpos($_SERVER['REQUEST_URI'], "/$categorie_slug/") === 0) {
             return;
         }
@@ -272,7 +290,7 @@ add_action('update_option_cpsfc_brand_slug', function () {
 //Gestion des routes catégories
 add_action('init', 'cpsfc_add_categorie_rewrite_rules');
 function cpsfc_add_categorie_rewrite_rules() {
-    $categorie_slug = get_option('cpsfc_categorie_slug', 'code-promo/categorie');
+    $categorie_slug = get_option('cpsfc_categorie_slug', __('code-promo/categorie', 'code-promo-sync-for-codereduction'));
 
     // Ajouter une règle de réécriture pour le slug des categories
     add_rewrite_rule(
@@ -314,18 +332,18 @@ function cpsfc_dynamic_meta_tags() {
 
         if (!empty($brand)) {
             $brand_name = $brand[0]->post_title;
-            $description_template = get_option('cpsfc_meta_description_template', 'Découvrez les meilleurs codes promo pour {marque}.');
+            $description_template = get_option('cpsfc_meta_description_template', __('Découvrez les meilleurs codes promo pour {marque}.', 'code-promo-sync-for-codereduction'));
             $brand_id = $brand[0]->ID;
             $coupon_count = get_post_meta($brand_id, 'coupon_count', true) ?: 0;
-            $description = str_replace('{marque}', $brand_name, $description_template);
-            $description = str_replace('{nb}', $coupon_count, $description);
+            $description = str_replace(__('{marque}', 'code-promo-sync-for-codereduction'), $brand_name, $description_template);
+            $description = str_replace(__('{nb}', 'code-promo-sync-for-codereduction'), $coupon_count, $description);
         }
 
     } elseif (is_tax('cpsfc_brand_category')) {
         $term = get_queried_object();
-        $description_template = get_option('cpsfc_meta_description_categorie_template', 'Découvrez les meilleurs codes promo pour la catégorie {categorie}.');
+        $description_template = get_option('cpsfc_meta_description_categorie_template', __('Découvrez les meilleurs codes promo pour la catégorie {categorie}.', 'code-promo-sync-for-codereduction'));
         $category_name = $term->name;
-        $description = str_replace('{categorie}', $category_name, $description_template);
+        $description = str_replace(__('{categorie}', 'code-promo-sync-for-codereduction'), $category_name, $description_template);
     }
 
     if (!empty($description)) {
@@ -353,17 +371,17 @@ add_filter('pre_get_document_title', function($title) {
             $brand_name = $brand[0]->post_title;
             $brand_id = $brand[0]->ID;
             $coupon_count = get_post_meta($brand_id, 'coupon_count', true) ?: 0;
-            $title_template = get_option('cpsfc_meta_title_template', 'Code promo {marque} - {nb} codes');
-            $title = str_replace('{marque}', $brand_name, $title_template);
-            $title = str_replace('{nb}', $coupon_count, $title);
+            $title_template = get_option('cpsfc_meta_title_template', __('Code promo {marque} - {nb} codes', 'code-promo-sync-for-codereduction'));
+            $title = str_replace(__('{marque}', 'code-promo-sync-for-codereduction'), $brand_name, $title_template);
+            $title = str_replace(__('{nb}', 'code-promo-sync-for-codereduction'), $coupon_count, $title);
             return $title;
         }
 
     } elseif (is_tax('cpsfc_brand_category')) {
         $term = get_queried_object();
         $category_name = $term->name;
-        $title_template = get_option('cpsfc_meta_title_categorie_template', 'Codes promo - catégorie {categorie}');
-        return str_replace('{categorie}', $category_name, $title_template);
+        $title_template = get_option('cpsfc_meta_title_categorie_template', __('Codes promo - catégorie {categorie}', 'code-promo-sync-for-codereduction'));
+        return str_replace(__('{categorie}', 'code-promo-sync-for-codereduction'), $category_name, $title_template);
     }
     return $title;
 }, 20);
@@ -406,7 +424,7 @@ function cpsfc_handle_search(WP_REST_Request $request) {
     foreach ($results as $brand) {
         $response[] = [
             'name' => $brand->post_title,
-            'url' => "/" . get_option('cpsfc_brand_slug', 'code-promo') . "/" .$brand->post_name,
+            'url' => "/" . get_option('cpsfc_brand_slug', __('code-promo', 'code-promo-sync-for-codereduction')) . "/" .$brand->post_name,
         ];
     }
 
@@ -418,7 +436,7 @@ function cpsfc_handle_getcode(WP_REST_Request $request) {
     $code_id = sanitize_text_field($request->get_param('id'));
     
     if (!$code_id) {
-        return new WP_REST_Response(['error' => 'Données invalides'], 200);
+        return new WP_REST_Response(['error' => __('Données invalides', 'code-promo-sync-for-codereduction')], 200);
     }
     
     $username = get_option('cpsfc_api_user');
@@ -428,7 +446,7 @@ function cpsfc_handle_getcode(WP_REST_Request $request) {
     $response = $api_client->getCode($code_id);
     if(!$response){
         return new WP_REST_Response([
-            'error' => 'Erreur lors de la récupération du code',
+            'error' => __('Erreur lors de la récupération du code', 'code-promo-sync-for-codereduction'),
         ], 200);
     }
 
@@ -442,7 +460,7 @@ function cpsfc_add_brand_page_state($post_states, $post) {
     $brand_page_id = get_option('cpsfc_brand_page_id');
 
     if ($brand_page_id && $post->ID == $brand_page_id) {
-        $post_states['brand_page'] = 'Page des marques';
+        $post_states['brand_page'] = __('Page des marques', 'code-promo-sync-for-codereduction');
     }
 
     return $post_states;
@@ -535,17 +553,17 @@ add_action('wp_enqueue_scripts', 'cpsfc_assets_for_shortcode');
 //Taxonomies pour les catégories
 function cpsfc_register_brand_taxonomy() {
     $labels = [
-        'name'              => 'Catégories de marques',
-        'singular_name'     => 'Catégorie de marque',
-        'search_items'      => 'Rechercher une catégorie',
-        'all_items'         => 'Toutes les catégories',
-        'parent_item'       => 'Catégorie parente',
-        'parent_item_colon' => 'Catégorie parente :',
-        'edit_item'         => 'Modifier la catégorie',
-        'update_item'       => 'Mettre à jour la catégorie',
-        'add_new_item'      => 'Ajouter une nouvelle catégorie',
-        'new_item_name'     => 'Nom de la nouvelle catégorie',
-        'menu_name'         => 'Catégories de marques',
+        'name'              => __('Catégories de marques', 'code-promo-sync-for-codereduction'),
+        'singular_name'     => __('Catégorie de marque', 'code-promo-sync-for-codereduction'),
+        'search_items'      => __('Rechercher une catégorie', 'code-promo-sync-for-codereduction'),
+        'all_items'         => __('Toutes les catégories', 'code-promo-sync-for-codereduction'),
+        'parent_item'       => __('Catégorie parente', 'code-promo-sync-for-codereduction'),
+        'parent_item_colon' => __('Catégorie parente :', 'code-promo-sync-for-codereduction'),
+        'edit_item'         => __('Modifier la catégorie', 'code-promo-sync-for-codereduction'),
+        'update_item'       => __('Mettre à jour la catégorie', 'code-promo-sync-for-codereduction'),
+        'add_new_item'      => __('Ajouter une nouvelle catégorie', 'code-promo-sync-for-codereduction'),
+        'new_item_name'     => __('Nom de la nouvelle catégorie', 'code-promo-sync-for-codereduction'),
+        'menu_name'         => __('Catégories de marques', 'code-promo-sync-for-codereduction'),
     ];
 
     $args = [
@@ -554,7 +572,7 @@ function cpsfc_register_brand_taxonomy() {
         'show_ui'           => true,
         'show_admin_column' => true,
         'query_var'         => true,
-        'rewrite'           => ['slug' => get_option('cpsfc_categorie_slug', 'code-promo/categorie')],
+        'rewrite'           => ['slug' => get_option('cpsfc_categorie_slug', __('code-promo/categorie', 'code-promo-sync-for-codereduction'))],
     ];
 
     register_taxonomy('cpsfc_brand_category', 'cpsfc_marque', $args);
@@ -563,22 +581,22 @@ add_action('init', 'cpsfc_register_brand_taxonomy');
 
 //Url personalisées pour les marques
 function cpsfc_register_brand_post_type() {
-    $slug = get_option('cpsfc_brand_slug', 'code-promo');
+    $slug = get_option('cpsfc_brand_slug', __('code-promo', 'code-promo-sync-for-codereduction'));
 
     $labels = [
-        'name'               => 'Marques',
-        'singular_name'      => 'Marque',
-        'menu_name'          => 'Marques',
-        'name_admin_bar'     => 'Marque',
-        'add_new'            => 'Ajouter une nouvelle',
-        'add_new_item'       => 'Ajouter une nouvelle marque',
-        'new_item'           => 'Nouvelle marque',
-        'edit_item'          => 'Modifier la marque',
-        'view_item'          => 'Voir la marque',
-        'all_items'          => 'Toutes les marques',
-        'search_items'       => 'Rechercher des marques',
-        'not_found'          => 'Aucune marque trouvée.',
-        'not_found_in_trash' => 'Aucune marque trouvée dans la corbeille.',
+        'name'               => __('Marques', 'code-promo-sync-for-codereduction'),
+        'singular_name'      => __('Marque', 'code-promo-sync-for-codereduction'),
+        'menu_name'          => __('Marques', 'code-promo-sync-for-codereduction'),
+        'name_admin_bar'     => __('Marque', 'code-promo-sync-for-codereduction'),
+        'add_new'            => __('Ajouter une nouvelle', 'code-promo-sync-for-codereduction'),
+        'add_new_item'       => __('Ajouter une nouvelle marque', 'code-promo-sync-for-codereduction'),
+        'new_item'           => __('Nouvelle marque', 'code-promo-sync-for-codereduction'),
+        'edit_item'          => __('Modifier la marque', 'code-promo-sync-for-codereduction'),
+        'view_item'          => __('Voir la marque', 'code-promo-sync-for-codereduction'),
+        'all_items'          => __('Toutes les marques', 'code-promo-sync-for-codereduction'),
+        'search_items'       => __('Rechercher des marques', 'code-promo-sync-for-codereduction'),
+        'not_found'          => __('Aucune marque trouvée.', 'code-promo-sync-for-codereduction'),
+        'not_found_in_trash' => __('Aucune marque trouvée dans la corbeille.', 'code-promo-sync-for-codereduction'),
     ];
 
     $args = [
@@ -620,7 +638,7 @@ function cpsfc_replace_marque_placeholder($content) {
     }
 
     $marque_name = $marque[0]->post_title;
-    $content = str_replace('{marque}', esc_html($marque_name), $content);
+    $content = str_replace(__('{marque}', 'code-promo-sync-for-codereduction'), esc_html($marque_name), $content);
 
     return $content;
 }
@@ -647,7 +665,7 @@ function cpsfc_replace_marque_in_title($title) {
     }
 
     $marque_name = $marque[0]->post_title;
-    return str_replace('{marque}', esc_html($marque_name), $title);
+    return str_replace(__('{marque}', 'code-promo-sync-for-codereduction'), esc_html($marque_name), $title);
 }
 add_filter('the_title', 'cpsfc_replace_marque_in_title');
 

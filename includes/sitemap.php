@@ -27,7 +27,7 @@ function cpsfc_generate_sitemap() {
     // Ajouter chaque marque au sitemap
     foreach ($brands as $brand) {
         $sitemap_content .= "  <url>\n";
-        $sitemap_content .= "    <loc>" . get_site_url() . "/" . get_option('cpsfc_brand_slug', 'code-promo') . "/" .$brand->post_name . "</loc>\n";
+        $sitemap_content .= "    <loc>" . get_site_url() . "/" . get_option('cpsfc_brand_slug', __('code-promo', 'code-promo-sync-for-codereduction')) . "/" .$brand->post_name . "</loc>\n";
         $sitemap_content .= "    <lastmod>" . get_the_modified_date('Y-m-d', $brand->ID) . "</lastmod>\n";
         $sitemap_content .= "    <changefreq>weekly</changefreq>\n";
         $sitemap_content .= "    <priority>0.8</priority>\n";

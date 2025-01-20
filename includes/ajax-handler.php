@@ -65,11 +65,11 @@ function cpsfc_manual_sync() {
 add_action('wp_ajax_cpsfc_update_brand', 'cpsfc_update_brand');
 function cpsfc_update_brand() {
     if (!current_user_can('manage_options')) {
-        wp_send_json_error(['message' => 'Permission refusée']);
+        wp_send_json_error(['message' => __('Permission refusée', 'code-promo-sync-for-codereduction')]);
     }
 
     if(!isset($_POST['cpsfc_brand_nonce']) || !wp_verify_nonce(wp_unslash(sanitize_text_field($_POST['cpsfc_brand_nonce'])), 'cpsfc_save_brand')) {
-        wp_send_json_error(['message' => 'Permission refusée']);
+        wp_send_json_error(['message' => __('Permission refusée', 'code-promo-sync-for-codereduction')]);
     }
 
     $brand_id = intval($_POST['brand_id']) ?? false;
@@ -79,7 +79,7 @@ function cpsfc_update_brand() {
     $brand_description = wp_kses_post($_POST['brand_description']); // Nettoyer le contenu HTML
 
     if (!$brand_id || !$brand_name || !$brand_slug) {
-        wp_send_json_error(['message' => 'Données invalides']);
+        wp_send_json_error(['message' => __('Données invalides', 'code-promo-sync-for-codereduction')]);
     }
 
     $update_result = wp_update_post([
@@ -93,7 +93,7 @@ function cpsfc_update_brand() {
     update_post_meta($brand_id, 'brand_description', $brand_description);
 
     if (is_wp_error($update_result)) {
-        wp_send_json_error(['message' => 'Erreur lors de la mise à jour']);
+        wp_send_json_error(['message' => __('Erreur lors de la mise à jour', 'code-promo-sync-for-codereduction')]);
     }
 
     wp_send_json_success();
@@ -103,11 +103,11 @@ function cpsfc_update_brand() {
 add_action('wp_ajax_cpsfc_get_brand_description', 'cpsfc_get_brand_description');
 function cpsfc_get_brand_description() {
     if (!current_user_can('manage_options')) {
-        wp_send_json_error(['message' => 'Permission refusée.']);
+        wp_send_json_error(['message' => __('Permission refusée.', 'code-promo-sync-for-codereduction')]);
     }
 
     if (!isset($_GET['nonce']) || !wp_verify_nonce($_GET['nonce'], 'cpsfc_brands_nonce')) {
-        wp_send_json_error(['message' => 'Permission refusée.']);
+        wp_send_json_error(['message' => __('Permission refusée.', 'code-promo-sync-for-codereduction')]);
     }
 
     $brand_id = intval($_GET['brand_id']);

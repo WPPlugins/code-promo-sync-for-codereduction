@@ -9,7 +9,7 @@ add_filter('the_content', function ($content) {
     if (is_tax('cpsfc_brand_category')) {
         $brand_id = get_the_ID();
         $coupon_count = get_post_meta($brand_id, 'coupon_count', true) ?: 0;
-        $content .=  ' <p class="wp-block-post-title">' . $coupon_count . ' codes promo</p>';
+        $content .=  ' <p class="wp-block-post-title">' . $coupon_count . ' ' . __('codes promo', 'code-promo-sync-for-codereduction') . '</p>';
     }
 
     return $content;

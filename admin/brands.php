@@ -42,20 +42,20 @@ function cpsfc_render_brands_page() {
     $brands_query = new WP_Query($args);
 
     echo '<div class="wrap">';
-    echo '<h1>Liste des Marques</h1>';
+    echo '<h1>' . __('Liste des Marques', 'code-promo-sync-for-codereduction') . '</h1>';
 
     // Formulaire de recherche
     echo '<form method="get" action="">';
     echo '<input type="hidden" name="page" value="cpsfc_brands_list">';
     wp_nonce_field('cpsfc_brands_page_nonce');
     echo '<p>';
-    echo '<input type="text" name="s" value="' . esc_attr($search_query) . '" placeholder="Rechercher une marque..." />';
-    echo '<input type="submit" class="button" value="Rechercher">';
+    echo '<input type="text" name="s" value="' . esc_attr($search_query) . '" placeholder="' . __('Rechercher une marque...', 'code-promo-sync-for-codereduction') . '" />';
+    echo '<input type="submit" class="button" value="' . __('Rechercher', 'code-promo-sync-for-codereduction') . '">';
     echo '</p>';
     echo '</form>';
 
     if (!$brands_query->have_posts()) {
-        echo '<p>Aucune marque trouvée.</p>';
+        echo '<p>' . __('Aucune marque trouvée', 'code-promo-sync-for-codereduction') . '.</p>';
         echo '</div>';
         return;
     }
@@ -64,25 +64,25 @@ function cpsfc_render_brands_page() {
     echo '<table class="wp-list-table widefat fixed striped">';
     echo '<thead>';
     echo '<tr>';
-    echo '<th scope="col">Nom</th>';
-    echo '<th scope="col">Slug</th>';
-    echo '<th scope="col">État</th>';
-    echo '<th scope="col">Catégories</th>';
-    echo '<th scope="col">Codes</th>';
-    echo '<th scope="col">Codes Actifs</th>';
-    echo '<th scope="col">Logo</th>';
-    echo '<th scope="col">Actions</th>';
+    echo '<th scope="col">' . __('Nom', 'code-promo-sync-for-codereduction') . '</th>';
+    echo '<th scope="col">' . __('Slug', 'code-promo-sync-for-codereduction') . '</th>';
+    echo '<th scope="col">' . __('État', 'code-promo-sync-for-codereduction') . '</th>';
+    echo '<th scope="col">' . __('Catégories', 'code-promo-sync-for-codereduction') . '</th>';
+    echo '<th scope="col">' . __('Codes', 'code-promo-sync-for-codereduction') . '</th>';
+    echo '<th scope="col">' . __('Codes Actifs', 'code-promo-sync-for-codereduction') . '</th>';
+    echo '<th scope="col">' . __('Logo', 'code-promo-sync-for-codereduction') . '</th>';
+    echo '<th scope="col">' . __('Actions', 'code-promo-sync-for-codereduction') . '</th>';
     echo '</tr>';
     echo '</thead>';
     echo '<tbody>';
 
     foreach ($brands_query->posts as $brand) {
         $logo_url = get_post_meta($brand->ID, 'logo_url', true);
-        $status = $brand->post_status === 'publish' ? 'Publié' : 'Dépublié';
+        $status = $brand->post_status === 'publish' ? __('Publié', 'code-promo-sync-for-codereduction') : __('Dépublié', 'code-promo-sync-for-codereduction');
     
         // Récupérer les catégories
         $categories = wp_get_post_terms($brand->ID, 'cpsfc_brand_category', ['fields' => 'names']);
-        $categories_list = !empty($categories) ? implode(', ', $categories) : 'Aucune catégorie';
+        $categories_list = !empty($categories) ? implode(', ', $categories) : __('Aucune catégorie', 'code-promo-sync-for-codereduction');
     
         // Récupérer l'ID API de la marque
         $brand_api_id = get_post_meta($brand->ID, 'api_id', true);
@@ -131,7 +131,7 @@ function cpsfc_render_brands_page() {
         if ($logo_url) {
             echo '<img src="' . esc_url($logo_url) . '" alt="' . esc_attr($brand->post_title) . '" style="max-width: 100px; height: auto;">';
         } else {
-            echo 'Aucun logo';
+            echo __('Aucun logo', 'code-promo-sync-for-codereduction');
         }
         echo '</td>';
         echo '<td>';
@@ -139,10 +139,10 @@ function cpsfc_render_brands_page() {
             data-brand-name="' . esc_attr($brand->post_title) . '" 
             data-brand-slug="' . esc_attr($brand->post_name) . '" 
             data-brand-status="' . esc_attr($status) . '">
-            Modifier
+            ' . __('Modifier', 'code-promo-sync-for-codereduction') . '
         </button>';
         echo "&nbsp;";
-        echo "<button class='button' onclick=\"window.open('/" . esc_html(get_option('cpsfc_brand_slug', 'code-promo')) . "/" . esc_html($brand->post_name) . "/')\">Voir</button>";
+        echo "<button class='button' onclick=\"window.open('/" . esc_html(get_option('cpsfc_brand_slug', 'code-promo')) . "/" . esc_html($brand->post_name) . "/')\">" . __("Voir", 'code-promo-sync-for-codereduction') . "</button>";
         echo '</td>';
         echo '</tr>';
     }
@@ -171,8 +171,8 @@ function cpsfc_render_brands_page() {
             'format'    => '',
             'current'   => $current_page,
             'total'     => $total_pages,
-            'prev_text' => '« Précédent',
-            'next_text' => 'Suivant »'
+            'prev_text' => '« ' . __('Précédent', 'code-promo-sync-for-codereduction'),
+            'next_text' => __('Suivant', 'code-promo-sync-for-codereduction') . ' »'
         ]));
 
         echo '</div>';
@@ -186,35 +186,35 @@ function cpsfc_render_brands_page() {
         <div id="edit-brand-modal">
             <form id="edit-brand-form">
             ' . wp_nonce_field('cpsfc_save_brand', 'cpsfc_brand_nonce') . '
-                <h2>Modifier la marque</h2>
+                <h2>' . __('Modifier la marque', 'code-promo-sync-for-codereduction') . '</h2>
                 <input type="hidden" name="brand_id" id="brand_id">
                 <table class="wp-list-table  widefat">
                     <tr>
-                        <td><label for="brand_name">Nom</label></td>
+                        <td><label for="brand_name">' . __('Nom', 'code-promo-sync-for-codereduction') . '</label></td>
                         <td><input type="text" name="brand_name" id="brand_name" required></td>
                     </tr>
                     <tr>
-                        <td><label for="brand_slug">Slug</label></td>
+                        <td><label for="brand_slug">' . __('Slug', 'code-promo-sync-for-codereduction') . '</label></td>
                         <td><input type="text" name="brand_slug" id="brand_slug" required></td>
                     </tr>
                     <tr>
-                        <td><label for="brand_status">État</label></td>
+                        <td><label for="brand_status">' . __('État', 'code-promo-sync-for-codereduction') . '</label></td>
                         <td>
                             <select name="brand_status" id="brand_status">
-                                <option value="publish">Publié</option>
-                                <option value="draft">Dépublié</option>
+                                <option value="publish">' . __('Publié', 'code-promo-sync-for-codereduction') . '</option>
+                                <option value="draft">' . __('Dépublié', 'code-promo-sync-for-codereduction') . '</option>
                             </select>
                         </td>
                     </tr>
                     <tr>
                         <td colspan="2">
-                            <label for="brand_description">Description</label>
+                            <label for="brand_description">' . __('Description', 'code-promo-sync-for-codereduction') . '</label>
                             <textarea name="brand_description" id="brand_description" class="wp-editor-area"></textarea>
                         </td>
                     </tr>
                 </table>
-                <button class="button" type="submit">Enregistrer</button>
-                <button class="button" type="button" id="close-modal">Annuler</button>
+                <button class="button" type="submit">' . __('Enregistrer', 'code-promo-sync-for-codereduction') . '</button>
+                <button class="button" type="button" id="close-modal">' . __('Annuler', 'code-promo-sync-for-codereduction') . '</button>
             </form>
         </div>
     ';

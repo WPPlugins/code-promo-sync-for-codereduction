@@ -1,96 +1,108 @@
-=== Code Promo : Ajoutez des milliers de codes promo sur votre site ===
+=== Promo Code: Add thousands of promo codes to your site ===
 Contributors: lespinsdessables
 Tags: code promo, code reduction, coupon reduction, codes promo, coupons reduction
 Tested up to: 6.7
-Stable tag: 1.0
+Stable tag: 1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Code promo 🛒 : Importez et synchronisez automatiquement des milliers de codes promo et coupons de réduction via une API, avec des fonctionnalités avancées de gestion des marques et catégories.
+Promo Code 🛒: Automatically import and sync thousands of promo codes and discount coupons via API, with advanced brand and category management features.
 
 == Description ==
 
-**Code Promo Sync for Codereduction** est un plugin WordPress 100% gratuit qui permet :  
-- D'importer et synchroniser automatiquement des codes promo et des marques via une API externe.  
-- De créer et gérer des taxonomies personnalisées pour organiser les marques.  
-- D'afficher des recherches avancées de marques et codes promo grâce à des shortcodes.  
-- De personnaliser les métadonnées SEO des pages de marques et de catégories de codes promo.
+**Code Promo Sync for Codereduction** is a 100% free WordPress plugin that allows:  
+- Automatically import and sync promo codes and brands via an external API.
+- Create and manage custom taxonomies to organize brands.
+- Display advanced searches for brands and promo codes using shortcodes.
+- Customize SEO metadata for brand and promo code category pages.
 
-### Fonctionnalités principales :  
-1. Synchronisation automatique des données de marques et codes promo via API.  
-2. Création de taxonomies et de types de posts personnalisés pour les marques et catégories.  
-3. Intégration de shortcodes pour afficher les recherches et les résultats sur vos pages ou articles.  
-4. Gestion personnalisée des titres et descriptions SEO des marques et catégories.  
-5. Facilité d’utilisation avec une interface intuitive dans le tableau de bord WordPress.  
+### Key features:
+1. Automatic synchronization of brand data and promo codes via API.
+2. Creation of taxonomies and custom post types for brands and categories.
+3. Integration of shortcodes to display searches and results on your pages or articles.
+4. Custom management of SEO titles and descriptions for brands and categories.
+5. Ease of use with an intuitive interface in the WordPress dashboard.
 
-**Ce plugin est idéal pour les sites qui souhaitent proposer des codes promo à leurs utilisateurs et booster les ventes et engagements.**
+**This plugin is ideal for sites that want to offer promo codes to their users and boost sales and engagements.**
+
+nb: Even if the plugin is translated into French and English, the imported promo codes are currently only in French
 
 == External services ==
 
-Ce plugin se connecte à l'API de codereduction.promo pour obtenir des codes promo et informations sur les marques associées.
+This plugin connects to the codereduction.promo API to get promo codes and information about associated brands.
 
-Les accès `username` et `password` générés sur codereduction.promo sont transmis à chaque synchronisation du contenu, et à chaque fois qu'un utilisateur clique sur un bouton pour voir un code.
-Ce service est fourni par "codereduction.promo" : [CGU](https://www.codereduction.promo/code-promo/cgu), [politique de confidentialité](https://www.codereduction.promo/code-promo/cookies).
+The `username` and `password` accesses generated on codereduction.promo are transmitted each time the content is synchronized, and each time a user clicks on a button to see a code.
+This service is provided by "codereduction.promo": [CGU](https://www.codereduction.promo/code-promo/cgu), [privacy policy](https://www.codereduction.promo/code-promo/cookies).
 
 == Installation ==
 
-1. Téléchargez le fichier ZIP du plugin.  
-2. Allez dans le tableau de bord WordPress : **Extensions > Ajouter**.  
-3. Cliquez sur **Téléverser une extension** et sélectionnez le fichier ZIP.  
-4. Cliquez sur **Installer maintenant** puis **Activer** le plugin.  
-5. Créez un accès API dans le menu **Instructions**.
-6. Configurez les paramètres via le menu **Configuration**.
+1. Download the plugin ZIP file.
+2. Go to the WordPress dashboard: **Plugins > Add New**.
+3. Click on **Upload a plugin** and select the ZIP file.
+4. Click on **Install Now** and then **Activate** the plugin.
+5. Create an API access in the **Instructions** menu.
+6. Configure the settings via the **Configuration** menu.
 
 
 == Frequently Asked Questions ==
 
-= Est-ce que ce plugin nécessite une configuration particulière ? =  
-Oui, vous devez renseigner vos identifiants API dans les paramètres du plugin pour activer la synchronisation.
+= Does this plugin require any special configuration? =
+Yes, you must enter your API credentials in the plugin settings to enable synchronization.
 
-= Puis-je personnaliser les slugs des marques et catégories ? =  
-Oui, les slugs peuvent être configurés directement depuis l’interface d’administration.
+= Can I customize the slugs of brands and categories? =
+Yes, slugs can be configured directly from the admin interface.
 
-= Puis-je personnaliser l'affichage des marques, codes promo et catégories ? =  
-Oui, les couleurs, backgrounds et divers effets peuvent être personnalisés directement depuis l’interface d’administration.
+= Can I customize the display of brands, promo codes and categories? =
+Yes, colors, backgrounds and various effects can be customized directly from the admin interface.
 
 
 == Screenshots ==
 
-1. **Affichage d'une page marque avec ses codes promo disponibles**  
-   Exemple d'une page marque avec ses codes promo disponibles.
-2. **Recherche dynamique de marque pour trouver un code promo.**  
-   Une démonstration du champ de recherche pour trouver une marque rapidement via shortcode.
-3. **Interface de configuration des paramètres API.**  
-   Une capture d'écran montrant où l'utilisateur peut configurer ses identifiants API.
-4. **Interface de configuration des marques.**  
-   Une capture d'écran montrant où l'utilisateur peut configurer les marques.
-5. **Interface de configuration des catégories.**  
-   Une capture d'écran montrant où l'utilisateur peut configurer les catégories.
-6. **Interface de configuration de l'affichage des codes promo.**  
-   Une capture d'écran montrant la personnalisation des codes promo.
-7. **Interface de configuration de l'affichage des catégories.**  
-   Une capture d'écran montrant la personnalisation des catégories.
-8. **Tableau de bord des synchronisations**  
-   Tableau de bord sur l'état des synchronisations des marques et nombre de codes promo.
-9. **Synchronisation manuelle des marques et codes promo**  
-   Synchronisation manuelle des marques et codes promo avec barre de progression.
-10. **Liste des marques synchronisées.**  
-   Présentation des marques synchronisées depuis l'API.
+
+1. **Displaying a brand page with its available promo codes**
+Example of a brand page with its available promo codes.
+2. **Dynamic brand search to find a promo code.**
+A demonstration of the search field to quickly find a brand via shortcode.
+3. **API settings configuration interface.**
+A screenshot showing where the user can configure their API credentials.
+4. **Brands configuration interface.**
+A screenshot showing where the user can configure brands.
+5. **Categories configuration interface.**
+A screenshot showing where the user can configure categories.
+6. **Promo codes display configuration interface.**
+A screenshot showing the promo codes customization.
+7. **Category display configuration interface.**
+A screenshot showing the categories customization.
+8. **Synchronization Dashboard**
+Dashboard on the status of brand synchronizations and number of promo codes.
+9. **Manual synchronization of brands and promo codes**
+Manual synchronization of brands and promo codes with progress bar.
+10. **List of synchronized brands.**
+Presentation of brands synchronized from the API.
+
+
 
 == Changelog ==
 
-= 1.0 =  
-* Première version stable.  
-* Synchronisation API pour les marques et coupons.  
-* Shortcodes pour afficher les recherches de marques.  
-* Personnalisation des métadonnées SEO. 
-* Personnalisation du rendu des codes promo, marques et catégories. 
+= 1.1 =
+* Support for English and French
+* Bug fixes
+
+= 1.0 =
+* First stable version.
+* API synchronization for brands and coupons.
+* Shortcodes to display brand searches.
+* SEO metadata customization.
+* Customization of the rendering of promo codes, brands and categories.
 
 == Upgrade Notice ==
 
+= 1.1 =
+Support for English and French, bug fixes
+
 = 1.0 =
-Première version stable du plugin.
+First stable version of the plugin.
 
 == License ==
 
-Ce plugin est distribué sous la licence GPLv2 ou toute version ultérieure.  
+This plugin is distributed under the GPLv2 license or any later version. 
