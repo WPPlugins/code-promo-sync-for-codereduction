@@ -2,7 +2,7 @@
 Contributors: lespinsdessables
 Tags: code promo, code reduction, coupon reduction, codes promo, coupons reduction
 Tested up to: 6.7
-Stable tag: 1.1
+Stable tag: 1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -84,6 +84,9 @@ Oui, les couleurs, backgrounds et divers effets peuvent être personnalisés dir
 
 == Changelog ==
 
+= 1.2 =
+* Possibilité de récupérer la description des marques (fonctionnalité accessible sur demande)
+
 = 1.1 =
 * Support pour l'Anglais et le Français
 * Correction de bugs
@@ -97,8 +100,12 @@ Oui, les couleurs, backgrounds et divers effets peuvent être personnalisés dir
 
 == Upgrade Notice ==
 
+= 1.2 =
+Possibilité de récupérer la description des marques (fonctionnalité accessible sur demande)
+
 = 1.1 =
 Support pour l'Anglais et le Français, correction de bugs
+
 = 1.0 =
 Première version stable du plugin.
 

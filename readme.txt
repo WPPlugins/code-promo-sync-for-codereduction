@@ -2,7 +2,7 @@
 Contributors: lespinsdessables
 Tags: code promo, code reduction, coupon reduction, codes promo, coupons reduction
 Tested up to: 6.7
-Stable tag: 1.1
+Stable tag: 1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -84,6 +84,9 @@ Presentation of brands synchronized from the API.
 
 == Changelog ==
 
+= 1.2 =
+* Possibility to retrieve description from API (feature available on demand)
+
 = 1.1 =
 * Support for English and French
 * Bug fixes
@@ -96,6 +99,9 @@ Presentation of brands synchronized from the API.
 * Customization of the rendering of promo codes, brands and categories.
 
 == Upgrade Notice ==
+
+= 1.2 =
+Possibility to retrieve description from API (feature available on demand)
 
 = 1.1 =
 Support for English and French, bug fixes

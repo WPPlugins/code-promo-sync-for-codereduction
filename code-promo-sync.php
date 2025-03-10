@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Code Promo Sync for Codereduction
  * Description: Synchronisez vos marques et codes promo avec l'API de codereduction.promo
- * Version: 1.1
+ * Version: 1.2
  * License: GPLv2 or later
  * Author: <a target="_blank" href="https://lespinsdessables.com">Les Pins des Sables</a>
  * Text Domain: code-promo-sync-for-codereduction

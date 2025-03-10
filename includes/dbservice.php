@@ -90,18 +90,26 @@ function cpsfc_upsert_brand($brand) {
                 'logo_url' => esc_url($brand['logo']),
                 'api_id' => sanitize_text_field($brand['id']), // Enregistrer l'ID API de la marque
             ],
-            'tax_input' => [
-                'cpsfc_brand_category' => $categories,
-            ],
+            // 'tax_input' => [
+            //     'cpsfc_brand_category' => $categories,
+            // ],
         ];
+
+        $old_description = (!is_null($existing_post_id)) ? get_post_meta($existing_post_id, 'brand_description', true) : false;
+        if(isset($brand['description']) && !empty($brand['description']) && (!$old_description || empty($old_description) || strlen($old_description) == 0)) {
+            $post_data['meta_input']['brand_description'] = wp_kses_post($brand['description']);
+        }
 
         if ($existing_post_id) {
             $post_data['ID'] = $existing_post_id;
             wp_update_post($post_data);
         } else {
             $post_data['post_status'] = 'publish';
-            wp_insert_post($post_data);
+            $post_data['ID'] = wp_insert_post($post_data);
         }
+
+        //update categories de la marque
+        wp_set_object_terms($post_data['ID'], $categories, 'cpsfc_brand_category');
     }
 }
 

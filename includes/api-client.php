@@ -50,6 +50,15 @@ class cpsfc_API_Client {
         }
         return $data;
     }
+
+    // Récupération de la description de la marque
+    public function fetch_description($brand) {
+        $data = $this->fetch_data('/code-promo/api/marques/getdescription/' . $brand['id']);
+        if($data){
+            $data = $data['description'];
+        }
+        return $data;
+    }
     
     // Récupérer les codes promo d'une marque spécifique
     public function fetch_coupons_for_brand($brand_id) {
@@ -124,7 +133,8 @@ class cpsfc_API_Client {
         $response = wp_remote_get($url, [
             'headers' => [
                 'Authorization' => 'Bearer ' . $this->token
-            ]
+            ],
+            'timeout' => 60
         ]);
 
         if (is_wp_error($response)) {

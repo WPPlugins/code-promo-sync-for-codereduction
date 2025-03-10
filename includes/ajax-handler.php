@@ -39,6 +39,27 @@ function cpsfc_manual_sync() {
 
     // Synchroniser la marque en cours
     $brand = $brands[$sync_data['current_index']];
+
+    // Vérifier si une marque existe déjà avec l'api_id et récupère la description si celle-ci n'existe pas et est dispo dans l'api
+    $query = new WP_Query([
+        'post_type'  => 'cpsfc_marque',
+        'meta_query' => [
+            [
+                'key'     => 'api_id',
+                'value'   => $brand['id'],
+                'compare' => '='
+            ]
+        ],
+        'posts_per_page' => 1,
+        'fields' => 'ids', // Ne récupérer que les IDs pour optimiser
+    ]);
+    $existing_post_id = $query->posts ? $query->posts[0] : null;
+    $old_description = (!is_null($existing_post_id)) ? get_post_meta($existing_post_id, 'brand_description', true) : false;
+    if((!$old_description || empty($old_description) || strlen($old_description) == 0)) {
+        $description = $api_client->fetch_description($brand);
+        $brand['description'] = $description;
+    }
+
     cpsfc_upsert_brand($brand);
 
     // Synchroniser les codes promo
