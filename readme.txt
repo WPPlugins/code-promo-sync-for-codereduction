@@ -2,7 +2,7 @@
 Contributors: lespinsdessables
 Tags: code promo, code reduction, coupon reduction, codes promo, coupons reduction
 Tested up to: 6.7
-Stable tag: 1.2
+Stable tag: 1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +83,10 @@ Presentation of brands synchronized from the API.
 
 
 == Changelog ==
+
+= 1.3 =
+* Add a shortcode to display all brand categories in a select
+* Fix sitemap generation
 
 = 1.2 =
 * Possibility to retrieve description from API (feature available on demand)

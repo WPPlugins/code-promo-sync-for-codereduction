@@ -32,6 +32,7 @@ function cpsfc_render_instructions_page() {
         <p><code>[categories_marque]</code> : <?php _e('affiche les liens vers les catégories de la marques.', 'code-promo-sync-for-codereduction'); ?></p>
         <p><code>[logo_marque]</code> : <?php _e('affiche le logo de la marques (width 200px).', 'code-promo-sync-for-codereduction'); ?></p>
         <p><code>[description_marque]</code> : <?php _e('affiche la description de la marque (si vous en avez renseigné une depuis la page "Liste des Marques").', 'code-promo-sync-for-codereduction'); ?></p>
+        <p><code>[liste_categories_marque]</code> : <?php _e('affiche une liste déroulante des catégories de codes promo").', 'code-promo-sync-for-codereduction'); ?></p>
         <p><?php _e('La variable', 'code-promo-sync-for-codereduction'); ?> <code><?php _e('{marque}', 'code-promo-sync-for-codereduction'); ?></code> <?php _e('sera automatiquement remplacée par le nom de la marque dans le corps de la page ainsi que le', 'code-promo-sync-for-codereduction'); ?> <code><?php _e('titre', 'code-promo-sync-for-codereduction'); ?> &lt;h1&gt;</code> <?php _e('de la page.', 'code-promo-sync-for-codereduction'); ?></p>
         <h3><?php _e('Recherche', 'code-promo-sync-for-codereduction'); ?></h3>
         <p><?php _e('A l\'endroit que vous désirez (header, page, ...) vous pouvez insérer le short code suivant :', 'code-promo-sync-for-codereduction'); ?></p>

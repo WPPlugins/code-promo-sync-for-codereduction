@@ -2,7 +2,7 @@
 Contributors: lespinsdessables
 Tags: code promo, code reduction, coupon reduction, codes promo, coupons reduction
 Tested up to: 6.7
-Stable tag: 1.2
+Stable tag: 1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +83,10 @@ Oui, les couleurs, backgrounds et divers effets peuvent être personnalisés dir
 
 
 == Changelog ==
+
+= 1.3 =
+* Ajout d'un shortcode pour afficher toutes les catégories dans une liste déroulante
+* Correction generation du sitemap
 
 = 1.2 =
 * Possibilité de récupérer la description des marques (fonctionnalité accessible sur demande)

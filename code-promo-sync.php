@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Code Promo Sync for Codereduction
  * Description: Synchronisez vos marques et codes promo avec l'API de codereduction.promo
- * Version: 1.2
+ * Version: 1.3
  * License: GPLv2 or later
  * Author: <a target="_blank" href="https://lespinsdessables.com">Les Pins des Sables</a>
  * Text Domain: code-promo-sync-for-codereduction
@@ -236,6 +236,7 @@ function cpsfc_register_shortcodes() {
     add_shortcode('categories_marque', 'cpsfc_render_brand_categories_shortcode');
     add_shortcode('description_marque', 'cpsfc_render_description_shortcode');
     add_shortcode('logo_marque', 'cpsfc_render_logo_shortcode');
+    add_shortcode('liste_categories_marque', 'cpsfc_render_categories_shortcode');
 }
 add_action('init', 'cpsfc_register_shortcodes');
 

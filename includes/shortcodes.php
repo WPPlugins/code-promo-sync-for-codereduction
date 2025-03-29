@@ -357,3 +357,45 @@ function cpsfc_render_logo_shortcode($atts) {
 
     return $return;
 }
+
+// Shortcode pour afficher un select des catégories
+function cpsfc_render_categories_shortcode() {
+    
+    // Trouver l'ID de la marque en fonction du slug
+    $categories = get_terms([
+        'taxonomy'   => 'cpsfc_brand_category',
+        'orderby' => 'name',
+        'hide_empty' => true,
+    ]);
+    
+    if (empty($categories) || !is_array($categories) || sizeof($categories) == 0) {
+        return '';
+    }
+
+    wp_enqueue_style(
+        'cps-liste-categories-css',
+        plugins_url('plugin-assets/css/liste-categories.css',  dirname(__FILE__)),
+        [],
+        '1.0.0'
+    );
+    wp_enqueue_script(
+        'cps-liste-categories-script', 
+        plugin_dir_url(dirname(__FILE__)) . 'plugin-assets/js/liste-categories.js', 
+        array('jquery'), 
+        null, 
+        true
+    );
+
+    $return = '';
+    $return .= '<div class="wp-block-categories-dropdown wp-block-categories">';
+    $return .= '<label class="wp-block-categories__label">' .  __('Toutes les catégories', 'code-promo-sync-for-codereduction') . '</label>';
+    $return .= '<ul class="brand-category-list">';
+    $return .= '<li>' . __('Catégories', 'code-promo-sync-for-codereduction') . '</li>';
+    foreach($categories as $categorie) {
+        $return .= '<li><a href="' . esc_url(get_term_link($categorie)) . '">' . esc_html($categorie->name) . '</a></li>';
+    }
+    $return .= '</ul>';
+    $return .= '</div>';
+
+    return $return;
+}
