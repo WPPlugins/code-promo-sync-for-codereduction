@@ -1,824 +1,1175 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the code-promo-sync-for-codereduction package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Copyright (C) 2026 Les Pins des Sables
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: code-promo-sync-for-codereduction 1.1\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-01-20 19:22+0100\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-20T00:43:16+01:00\n"
+"Project-Id-Version: Code Promo Sync for Codereduction 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/code-promo-sync-for-codereduction\n"
+"X-Domain: code-promo-sync-for-codereduction\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
-#: admin/brands.php:15
-msgid "Accès non autorisé."
+#. Plugin Name of the plugin
+#: code-promo-sync.php:3
+msgid "Code Promo Sync for Codereduction"
 msgstr ""
 
-#: admin/brands.php:45 code-promo-sync.php:204 code-promo-sync.php:205
-msgid "Liste des Marques"
+#. Description of the plugin
+#: code-promo-sync.php:4
+msgid "Affichez sur votre site les codes promo de codereduction.promo : une page par marque, une recherche et des catégories, mises à jour chaque jour."
 msgstr ""
 
-#: admin/brands.php:52 includes/shortcodes.php:211
-msgid "Rechercher une marque..."
+#. Author of the plugin
+#: code-promo-sync.php:10
+msgid "Les Pins des Sables"
 msgstr ""
 
-#: admin/brands.php:53
-msgid "Rechercher"
+#. Author URI of the plugin
+#: code-promo-sync.php:11
+msgid "https://lespinsdessables.com"
 msgstr ""
 
-#: admin/brands.php:58
-msgid "Aucune marque trouvée"
+#: admin/actions.php:14
+msgid "Vous n'avez pas le droit de faire cette action."
 msgstr ""
 
-#: admin/brands.php:67 admin/brands.php:193
-msgid "Nom"
+#: admin/actions.php:34
+msgid "Cochez la case d'accord pour connecter le site."
 msgstr ""
 
-#: admin/brands.php:68 admin/brands.php:197
-msgid "Slug"
+#: admin/actions.php:49
+msgid "Site connecté à codereduction.promo."
 msgstr ""
 
-#: admin/brands.php:69 admin/brands.php:201
-msgid "État"
+#: admin/actions.php:50
+#: admin/actions.php:59
+msgid "La page des marques a été créée : vous pouvez la modifier comme n'importe quelle page."
 msgstr ""
 
-#: admin/brands.php:70
-msgid "Catégories"
+#: admin/actions.php:61
+msgid "La page des marques n'a pas pu être créée."
 msgstr ""
 
-#: admin/brands.php:71
-msgid "Codes"
+#: admin/actions.php:105
+msgid "Réglages enregistrés."
 msgstr ""
 
-#: admin/brands.php:72
-msgid "Codes Actifs"
+#: admin/actions.php:117
+msgid "Marque introuvable."
 msgstr ""
 
-#: admin/brands.php:73
-msgid "Logo"
+#: admin/actions.php:133
+msgid "Marque enregistrée."
 msgstr ""
 
-#: admin/brands.php:74
-msgid "Actions"
-msgstr ""
-
-#: admin/brands.php:81 admin/brands.php:204
-msgid "Publié"
-msgstr ""
-
-#: admin/brands.php:81 admin/brands.php:205
-msgid "Dépublié"
-msgstr ""
-
-#: admin/brands.php:85
-msgid "Aucune catégorie"
-msgstr ""
-
-#: admin/brands.php:134
-msgid "Aucun logo"
-msgstr ""
-
-#: admin/brands.php:142
-msgid "Modifier"
-msgstr ""
-
-#: admin/brands.php:145
-msgid "Voir"
-msgstr ""
-
-#: admin/brands.php:174
-msgid "Précédent"
-msgstr ""
-
-#: admin/brands.php:175
-msgid "Suivant"
-msgstr ""
-
-#: admin/brands.php:189 code-promo-sync.php:576
-msgid "Modifier la marque"
-msgstr ""
-
-#: admin/brands.php:211
-msgid "Description"
-msgstr ""
-
-#: admin/brands.php:216
-msgid "Enregistrer"
-msgstr ""
-
-#: admin/brands.php:217
-msgid "Annuler"
-msgstr ""
-
-#: admin/instructions.php:10 code-promo-sync.php:176 code-promo-sync.php:177
+#: admin/menu.php:14
+#: admin/menu.php:15
+#: admin/page-mode-emploi.php:26
 msgid "Mode d'emploi"
 msgstr ""
 
-#: admin/instructions.php:11
-msgid "1- Accès API"
-msgstr ""
-
-#: admin/instructions.php:12
-msgid "Créez un login et mot de passe API sur ce"
-msgstr ""
-
-#: admin/instructions.php:12
-msgid "lien"
-msgstr ""
-
-#: admin/instructions.php:13
-msgid "2- Configuration"
-msgstr ""
-
-#: admin/instructions.php:14 admin/settings.php:80
-msgid "Paramètres API"
-msgstr ""
-
-#: admin/instructions.php:15
-msgid "Renseignez votre utilisateur et mot de passe API."
-msgstr ""
-
-#: admin/instructions.php:16 admin/settings.php:100
-msgid "Page Marque"
-msgstr ""
-
-#: admin/instructions.php:17
-msgid ""
-"- Sélectionnez dans la liste déroulante votre modèle de page qui servira "
-"pour les marques."
-msgstr ""
-
-#: admin/instructions.php:18 admin/instructions.php:23
-msgid "- renseignez le modèle de Meta Title et Meta description."
-msgstr ""
-
-#: admin/instructions.php:19
-msgid "Vous pouvez inclure les variables"
-msgstr ""
-
-#: admin/instructions.php:19 admin/instructions.php:35 admin/settings.php:142
-#: code-promo-sync.php:320 code-promo-sync.php:357 code-promo-sync.php:623
-#: code-promo-sync.php:650
-msgid "{marque}"
-msgstr ""
-
-#: admin/instructions.php:19
-msgid "pour le nom de la marque, et"
-msgstr ""
-
-#: admin/instructions.php:19 code-promo-sync.php:321 code-promo-sync.php:358
-msgid "{nb}"
-msgstr ""
-
-#: admin/instructions.php:19
-msgid "pour le nombre de codes promo de cette marque."
-msgstr ""
-
-#: admin/instructions.php:20
-msgid "- renseignez le slug des pages marques."
-msgstr ""
-
-#: admin/instructions.php:21
-msgid "Page Catégorie"
-msgstr ""
-
-#: admin/instructions.php:22
-msgid ""
-"Il s'agit d'une taxonomie personnalisée correspondant aux catégories de "
-"marques."
-msgstr ""
-
-#: admin/instructions.php:24
-msgid "Vous pouvez inclure la variable"
-msgstr ""
-
-#: admin/instructions.php:24 admin/settings.php:173 code-promo-sync.php:328
-#: code-promo-sync.php:366
-msgid "{categorie}"
-msgstr ""
-
-#: admin/instructions.php:24
-msgid "pour le nom de la catégorie."
-msgstr ""
-
-#: admin/instructions.php:25
-msgid "- renseignez le slug des pages catégories."
-msgstr ""
-
-#: admin/instructions.php:26 admin/settings.php:178
-msgid "Personnalisation"
-msgstr ""
-
-#: admin/instructions.php:27
-msgid ""
-"Définissez ici les styles pour les codes promo actifs, inactifs et boutons "
-"catégories."
-msgstr ""
-
-#: admin/instructions.php:28
-msgid "3- Intégration"
-msgstr ""
-
-#: admin/instructions.php:29
-msgid "Page marque"
-msgstr ""
-
-#: admin/instructions.php:30
-msgid ""
-"Sur la page que vous avez sélectionné comme modèle de marque lors de la "
-"configuration, vous pouvez intégrer les shorts codes suivants :"
-msgstr ""
-
-#: admin/instructions.php:31
-msgid "affiche la liste des codes promo de la marque."
-msgstr ""
-
-#: admin/instructions.php:32
-msgid "affiche les liens vers les catégories de la marques."
-msgstr ""
-
-#: admin/instructions.php:33
-msgid "affiche le logo de la marques (width 200px)."
-msgstr ""
-
-#: admin/instructions.php:34
-msgid ""
-"affiche la description de la marque (si vous en avez renseigné une depuis la "
-"page \"Liste des Marques\")."
-msgstr ""
-
-#: admin/instructions.php:35
-msgid "La variable"
-msgstr ""
-
-#: admin/instructions.php:35
-msgid ""
-"sera automatiquement remplacée par le nom de la marque dans le corps de la "
-"page ainsi que le"
-msgstr ""
-
-#: admin/instructions.php:35
-msgid "titre"
-msgstr ""
-
-#: admin/instructions.php:35
-msgid "de la page."
-msgstr ""
-
-#: admin/instructions.php:36
-msgid "Recherche"
-msgstr ""
-
-#: admin/instructions.php:37
-msgid ""
-"A l'endroit que vous désirez (header, page, ...) vous pouvez insérer le "
-"short code suivant :"
-msgstr ""
-
-#: admin/instructions.php:38
-msgid "affiche un champ de recherche pour les marques."
-msgstr ""
-
-#: admin/instructions.php:39
-msgid "4- Suivi des synchronisations"
-msgstr ""
-
-#: admin/instructions.php:40
-msgid ""
-"Dans le menu \"Suivi des synchronisations\" vous pourrez voir le nombre de "
-"marques synchronisées et lancer une synchronisation manuelle."
-msgstr ""
-
-#: admin/instructions.php:41
-msgid "nb :"
-msgstr ""
-
-#: admin/instructions.php:42
-msgid ""
-"lors de la synchronisation manuelle, vous devez laissez la page ouverte ou "
-"le process de synchronisation se stoppera."
-msgstr ""
-
-#: admin/instructions.php:43
-msgid ""
-"les synchronisations automatiques se feront chaque jour à 2h du matin (une "
-"synchronisation complète peut prendre plusieurs heures)."
-msgstr ""
-
-#: admin/instructions.php:44
-msgid "5- Liste des marques"
-msgstr ""
-
-#: admin/instructions.php:45
-msgid ""
-"Vous pourrez ici visualiser la liste des marques synchronisées, changer "
-"leurs nom, leurs slug, ajouter une description, et les publier/dépublier "
-"(par défaut les nouvelles marques synchronisées seront automatiquement "
-"publiées)."
-msgstr ""
-
-#: admin/instructions.php:46
-msgid "Des questions ?"
-msgstr ""
-
-#: admin/instructions.php:47
-msgid "Envoyez-nous un email à"
-msgstr ""
-
-#: admin/instructions.php:47
-msgid ""
-"en nous précisant l'objet de votre demande et un maximum de détails, nous "
-"nous efforcerons de répondre dans les plus brefs délais."
-msgstr ""
-
-#: admin/instructions.php:48
-msgid "Disclaimer"
-msgstr ""
-
-#: admin/instructions.php:49
-msgid ""
-"Les marques et logos utilisés dans ce plugin sont la propriété exclusive de "
-"leurs détenteurs respectifs. Le plugin est destiné à fournir des "
-"informations pratiques pour les utilisateurs, mais en aucun cas il "
-"n’implique une affiliation, une autorisation ou un partenariat officiel avec "
-"les marques mentionnées."
-msgstr ""
-
-#: admin/instructions.php:50
-msgid ""
-"L'utilisation de ces marques et logos ne donne en aucun cas droit à leur "
-"reproduction ou à leur utilisation commerciale sans l'accord préalable des "
-"détenteurs des droits. Nous déclinons toute responsabilité quant à "
-"l'exactitude des informations fournies, notamment en ce qui concerne les "
-"codes promotionnels ou les conditions d'utilisation. Les utilisateurs sont "
-"invités à vérifier directement auprès des marques pour toute question "
-"relative à l’utilisation des codes promo ou des conditions spécifiques."
-msgstr ""
-
-#: admin/settings.php:52
-msgid "Paramètres sauvegardés avec succès"
-msgstr ""
-
-#: admin/settings.php:64 code-promo-sync.php:356
-msgid "Code promo {marque} - {nb} codes"
-msgstr ""
-
-#: admin/settings.php:65 code-promo-sync.php:317
-msgid "Découvrez les meilleurs codes promo pour {marque}."
-msgstr ""
-
-#: admin/settings.php:67 code-promo-sync.php:365
-msgid "Codes promo - catégorie {categorie}"
-msgstr ""
-
-#: admin/settings.php:68 code-promo-sync.php:326
-msgid "Découvrez les meilleurs codes promo pour la catégorie {categorie}."
-msgstr ""
-
-#: admin/settings.php:77
-msgid "Paramètres du plugin Code Promo Sync"
-msgstr ""
-
-#: admin/settings.php:84
-msgid "Utilisateur API"
-msgstr ""
-
-#: admin/settings.php:92
-msgid "Mot de passe API"
-msgstr ""
-
-#: admin/settings.php:104
-msgid "Page de la marque"
-msgstr ""
-
-#: admin/settings.php:108
-msgid "Sélectionnez une page"
-msgstr ""
-
-#: admin/settings.php:115
-msgid "Cette page sera utilisée pour afficher les marques."
-msgstr ""
-
-#: admin/settings.php:120 admin/settings.php:151
-msgid "SEO : Modèle de Meta Title"
-msgstr ""
-
-#: admin/settings.php:124
-msgid ""
-"Utilisez {marque} pour le nom de la marque et {nb} pour le nombre de codes."
-msgstr ""
-
-#: admin/settings.php:129 admin/settings.php:160
-msgid "SEO : Modèle de Meta Description"
-msgstr ""
-
-#: admin/settings.php:133
-msgid "Utilisez {marque} pour le nom de la marque."
-msgstr ""
-
-#: admin/settings.php:138
-msgid "Slug des pages marques"
-msgstr ""
-
-#: admin/settings.php:141 admin/settings.php:142 admin/settings.php:173
-#: code-promo-sync.php:228 code-promo-sync.php:409 code-promo-sync.php:566
-#: includes/sitemap.php:30
-msgid "code-promo"
-msgstr ""
-
-#: admin/settings.php:142 admin/settings.php:173
-msgid "Exemple :"
-msgstr ""
-
-#: admin/settings.php:142 admin/settings.php:173
-msgid "L'URL sera de la forme"
-msgstr ""
-
-#: admin/settings.php:147
-msgid "Page Catégorie (taxonomie personnalisée)"
-msgstr ""
-
-#: admin/settings.php:155 admin/settings.php:164
-msgid "Utilisez {categorie} pour le nom de la catégorie."
-msgstr ""
-
-#: admin/settings.php:169
-msgid "Slug des pages catégories"
-msgstr ""
-
-#: admin/settings.php:173
-msgid "categorie"
-msgstr ""
-
-#: admin/settings.php:180
-msgid "Codes promo"
-msgstr ""
-
-#: admin/settings.php:188
-msgid "Exemple Code Promo actif"
-msgstr ""
-
-#: admin/settings.php:191 admin/settings.php:208
-msgid "Description du code promo ici."
-msgstr ""
-
-#: admin/settings.php:192 admin/settings.php:209
-msgid "Expire le : 30/12/2023"
-msgstr ""
-
-#: admin/settings.php:195 admin/settings.php:212 includes/shortcodes.php:136
-msgid "Voir le code"
-msgstr ""
-
-#: admin/settings.php:205
-msgid "Exemple Code Promo inactif"
-msgstr ""
-
-#: admin/settings.php:223
-msgid "Background (code promo actif)"
-msgstr ""
-
-#: admin/settings.php:228
-msgid "Bordure (code promo actif)"
-msgstr ""
-
-#: admin/settings.php:234
-msgid "Background icône (code promo actif)"
-msgstr ""
-
-#: admin/settings.php:238
-msgid "Texte icône (code promo actif)"
-msgstr ""
-
-#: admin/settings.php:244
-msgid "Titre (code promo actif)"
-msgstr ""
-
-#: admin/settings.php:248
-msgid "Texte (code promo actif)"
-msgstr ""
-
-#: admin/settings.php:254
-msgid "Texte expiration (code promo actif)"
-msgstr ""
-
-#: admin/settings.php:258
-msgid "Background bouton (code promo actif)"
-msgstr ""
-
-#: admin/settings.php:264
-msgid "Texte bouton (code promo actif)"
-msgstr ""
-
-#: admin/settings.php:268
-msgid "Background bouton au survol (code promo actif)"
-msgstr ""
-
-#: admin/settings.php:274
-msgid "Texte bouton au survol (code promo actif)"
-msgstr ""
-
-#: admin/settings.php:286
-msgid "Background (code promo inactif)"
-msgstr ""
-
-#: admin/settings.php:291
-msgid "Bordure (code promo inactif)"
-msgstr ""
-
-#: admin/settings.php:297
-msgid "Background icône (code promo inactif)"
-msgstr ""
-
-#: admin/settings.php:301
-msgid "Texte icône (code promo inactif)"
-msgstr ""
-
-#: admin/settings.php:307
-msgid "Titre (code promo inactif)"
-msgstr ""
-
-#: admin/settings.php:311
-msgid "Texte (code promo inactif)"
-msgstr ""
-
-#: admin/settings.php:317
-msgid "Texte expiration (code promo inactif)"
-msgstr ""
-
-#: admin/settings.php:321
-msgid "Background bouton (code promo inactif)"
-msgstr ""
-
-#: admin/settings.php:327
-msgid "Texte bouton (code promo inactif)"
-msgstr ""
-
-#: admin/settings.php:331
-msgid "Background bouton au survol (code promo inactif)"
-msgstr ""
-
-#: admin/settings.php:337
-msgid "Texte bouton au survol (code promo inactif)"
-msgstr ""
-
-#: admin/settings.php:354
-msgid "Automobiles"
-msgstr ""
-
-#: admin/settings.php:355
-msgid "Pièces détachées"
-msgstr ""
-
-#: admin/settings.php:356
-msgid "Accessoires"
-msgstr ""
-
-#: admin/settings.php:365
-msgid "Background"
-msgstr ""
-
-#: admin/settings.php:370
-msgid "Texte"
-msgstr ""
-
-#: admin/settings.php:376
-msgid "Background au survol"
-msgstr ""
-
-#: admin/settings.php:380
-msgid "Texte au survol"
-msgstr ""
-
-#: admin/settings.php:390
-msgid "Sauvegarder les paramètres"
-msgstr ""
-
-#: admin/sync-monitor.php:32
-msgid "Dernier passage du cronjob : début "
-msgstr ""
-
-#: admin/sync-monitor.php:32 admin/sync-monitor.php:36
-msgid "d/m/Y H:i:s"
-msgstr ""
-
-#: admin/sync-monitor.php:34
-msgid "en cours d'exécution"
-msgstr ""
-
-#: admin/sync-monitor.php:36
-msgid "fin"
-msgstr ""
-
-#: admin/sync-monitor.php:39
-msgid "Le cronjob n'a pas encore été exécuté."
-msgstr ""
-
-#: admin/sync-monitor.php:44 code-promo-sync.php:195 code-promo-sync.php:196
-msgid "Suivi des Synchronisations"
-msgstr ""
-
-#: admin/sync-monitor.php:49
-msgid "Statistique"
-msgstr ""
-
-#: admin/sync-monitor.php:50
-msgid "Valeur"
-msgstr ""
-
-#: admin/sync-monitor.php:55
-msgid "Nombre de marques synchronisées"
-msgstr ""
-
-#: admin/sync-monitor.php:59
-msgid "Nombre de codes promo actifs"
-msgstr ""
-
-#: admin/sync-monitor.php:63
-msgid "Nombre de codes promo inactifs"
-msgstr ""
-
-#: admin/sync-monitor.php:69
-msgid "La synchronisation s'effectue chaque jour à 02:00"
-msgstr ""
-
-#: admin/sync-monitor.php:77
-msgid "Marques synchronisées :"
-msgstr ""
-
-#: admin/sync-monitor.php:78
-msgid "Coupons synchronisés :"
-msgstr ""
-
-#: admin/sync-monitor.php:81
-msgid "Lancer la synchronisation"
-msgstr ""
-
-#: admin/sync-monitor.php:82
-msgid "Arrêter la synchronisation"
-msgstr ""
-
-#: admin/sync-monitor.php:84
-msgid "Synchronisation terminée."
-msgstr ""
-
-#: code-promo-sync.php:185 code-promo-sync.php:186
+#: admin/menu.php:22
+#: admin/menu.php:23
+#: admin/menu.php:121
 msgid "Configuration"
 msgstr ""
 
-#: code-promo-sync.php:246 code-promo-sync.php:275 code-promo-sync.php:557
-msgid "code-promo/categorie"
+#: admin/menu.php:30
+#: admin/menu.php:31
+#: admin/page-suivi.php:35
+msgid "Suivi des synchronisations"
 msgstr ""
 
-#: code-promo-sync.php:421 includes/ajax-handler.php:82
-msgid "Données invalides"
+#: admin/menu.php:38
+#: admin/menu.php:39
+#: admin/page-marques.php:37
+msgid "Liste des marques"
 msgstr ""
 
-#: code-promo-sync.php:431
-msgid "Erreur lors de la récupération du code"
+#: admin/menu.php:98
+msgid "cette version de l'extension n'est plus prise en charge par codereduction.promo. La synchronisation est en pause : mettez l'extension à jour pour la relancer."
 msgstr ""
 
-#: code-promo-sync.php:445
-msgid "Page des marques"
+#: admin/menu.php:103
+msgid "la clé de ce site n'est plus reconnue par codereduction.promo."
 msgstr ""
 
-#: code-promo-sync.php:538 code-promo-sync.php:548
-msgid "Catégories de marques"
+#: admin/menu.php:104
+msgid "Reconnecter le site"
 msgstr ""
 
-#: code-promo-sync.php:539
-msgid "Catégorie de marque"
+#: admin/menu.php:110
+msgid "cette version n'utilise plus d'identifiant ni de mot de passe. Pour afficher de nouveau les offres sur vos pages de marque, connectez votre site : un clic suffit."
 msgstr ""
 
-#: code-promo-sync.php:540
-msgid "Rechercher une catégorie"
+#: admin/menu.php:111
+#: admin/menu.php:115
+#: admin/page-reglages.php:56
+msgid "Connecter mon site"
 msgstr ""
 
-#: code-promo-sync.php:541
+#: admin/menu.php:114
+msgid "ce site n'est pas encore connecté à codereduction.promo : aucune offre ne peut s'afficher."
+msgstr ""
+
+#: admin/page-marques.php:41
+#: includes/affichage.php:206
+msgid "Rechercher une marque..."
+msgstr ""
+
+#: admin/page-marques.php:42
+msgid "Rechercher"
+msgstr ""
+
+#: admin/page-marques.php:46
+msgid "Aucune marque trouvée. Les marques arrivent avec la première synchronisation."
+msgstr ""
+
+#: admin/page-marques.php:51
+#: admin/page-marques.php:123
+msgid "Nom"
+msgstr ""
+
+#: admin/page-marques.php:52
+#: admin/page-marques.php:127
+msgid "Adresse"
+msgstr ""
+
+#: admin/page-marques.php:53
+#: admin/page-marques.php:134
+msgid "État"
+msgstr ""
+
+#: admin/page-marques.php:54
+msgid "Catégories"
+msgstr ""
+
+#: admin/page-marques.php:55
+msgid "Offres"
+msgstr ""
+
+#: admin/page-marques.php:56
+msgid "Logo"
+msgstr ""
+
+#: admin/page-marques.php:57
+msgid "Actions"
+msgstr ""
+
+#: admin/page-marques.php:69
+#: admin/page-marques.php:137
+msgid "Publiée"
+msgstr ""
+
+#: admin/page-marques.php:69
+#: admin/page-marques.php:138
+msgid "Dépubliée"
+msgstr ""
+
+#: admin/page-marques.php:78
+msgid "Modifier"
+msgstr ""
+
+#: admin/page-marques.php:80
+msgid "Voir"
+msgstr ""
+
+#: admin/page-marques.php:95
+msgid "Précédent"
+msgstr ""
+
+#: admin/page-marques.php:96
+msgid "Suivant"
+msgstr ""
+
+#. translators: %s: brand name
+#: admin/page-marques.php:113
+#, php-format
+msgid "Modifier la marque %s"
+msgstr ""
+
+#: admin/page-marques.php:116
+msgid "Retour à la liste des marques"
+msgstr ""
+
+#: admin/page-marques.php:130
+msgid "Dernière partie de l'adresse de la page. La changer change l'adresse publique de cette marque."
+msgstr ""
+
+#: admin/page-marques.php:140
+msgid "Une marque dépubliée n'a plus de page sur votre site. Préférez cet état à la suppression : une marque supprimée reviendrait à la synchronisation suivante."
+msgstr ""
+
+#: admin/page-marques.php:144
+msgid "Description"
+msgstr ""
+
+#: admin/page-marques.php:153
+msgid "Votre texte sur cette marque, affiché par le code court [description_marque]. La synchronisation ne le modifie jamais."
+msgstr ""
+
+#: admin/page-marques.php:157
+msgid "Enregistrer la marque"
+msgstr ""
+
+#: admin/page-mode-emploi.php:16
+#: includes/blocs.php:23
+msgid "Codes promo d'une marque"
+msgstr ""
+
+#: admin/page-mode-emploi.php:16
+msgid "les offres de la marque, avec le bouton « Voir le code » et le lien vers ses autres réductions. Options : marque=\"nike\" pour afficher une marque précise n'importe où, disposition=\"liste\" ou \"grille\"."
+msgstr ""
+
+#: admin/page-mode-emploi.php:17
+#: includes/affichage.php:280
+#: includes/blocs.php:65
+msgid "Logo de la marque"
+msgstr ""
+
+#: admin/page-mode-emploi.php:17
+msgid "le logo de la marque. Options : largeur=\"200\" (en pixels), marque=\"nike\"."
+msgstr ""
+
+#: admin/page-mode-emploi.php:18
+#: includes/affichage.php:266
+#: includes/blocs.php:84
+msgid "Description de la marque"
+msgstr ""
+
+#: admin/page-mode-emploi.php:18
+msgid "votre texte sur la marque, si vous en avez saisi un dans « Liste des marques »."
+msgstr ""
+
+#: admin/page-mode-emploi.php:19
+#: includes/affichage.php:244
+#: includes/blocs.php:76
+msgid "Catégories de la marque"
+msgstr ""
+
+#: admin/page-mode-emploi.php:19
+msgid "les liens vers les catégories de la marque."
+msgstr ""
+
+#: admin/page-mode-emploi.php:20
+#: includes/blocs.php:41
+msgid "Recherche de marque"
+msgstr ""
+
+#: admin/page-mode-emploi.php:20
+msgid "un champ pour trouver la page d'une marque. Option : placeholder=\"Votre marque préférée...\"."
+msgstr ""
+
+#: admin/page-mode-emploi.php:21
+#: includes/blocs.php:51
+msgid "Grille de marques"
+msgstr ""
+
+#: admin/page-mode-emploi.php:21
+msgid "les marques qui ont le plus d'offres, avec leur logo. Options : nombre=\"24\" (60 au plus), categorie=\"mode\" pour les marques d'une catégorie."
+msgstr ""
+
+#: admin/page-mode-emploi.php:22
+#: includes/affichage.php:301
+#: includes/blocs.php:92
+#: includes/types.php:20
 msgid "Toutes les catégories"
 msgstr ""
 
-#: code-promo-sync.php:542
-msgid "Catégorie parente"
+#: admin/page-mode-emploi.php:22
+msgid "la liste de toutes les catégories, qui se déplie au clic."
 msgstr ""
 
-#: code-promo-sync.php:543
-msgid "Catégorie parente :"
+#: admin/page-mode-emploi.php:28
+msgid "1. Connecter le site"
 msgstr ""
 
-#: code-promo-sync.php:544
-msgid "Modifier la catégorie"
+#: admin/page-mode-emploi.php:30
+msgid "Dans « Configuration », cochez la case d'accord puis cliquez sur « Connecter mon site ». Il n'y a ni compte à créer ni mot de passe. Le site doit être en ligne et en https."
 msgstr ""
 
-#: code-promo-sync.php:545
-msgid "Mettre à jour la catégorie"
+#: admin/page-mode-emploi.php:31
+msgid "Ouvrir la configuration"
 msgstr ""
 
-#: code-promo-sync.php:546
-msgid "Ajouter une nouvelle catégorie"
+#: admin/page-mode-emploi.php:33
+msgid "C'est tout : la page des marques est créée pour vous, et chaque marque a aussitôt sa page à l'adresse /code-promo/nom-de-la-marque/. Les étapes suivantes ne servent qu'à personnaliser."
 msgstr ""
 
-#: code-promo-sync.php:547
-msgid "Nom de la nouvelle catégorie"
+#: admin/page-mode-emploi.php:35
+msgid "2. Personnaliser la page des marques"
 msgstr ""
 
-#: code-promo-sync.php:569 code-promo-sync.php:571
-msgid "Marques"
+#: admin/page-mode-emploi.php:36
+msgid "La page des marques est une page WordPress ordinaire, qui sert de modèle à toutes les marques. Ouvrez-la depuis « Configuration » (bouton « Modifier cette page ») : déplacez, retirez ou ajoutez ses éléments, et écrivez votre propre texte autour."
 msgstr ""
 
-#: code-promo-sync.php:570 code-promo-sync.php:572
-msgid "Marque"
+#: admin/page-mode-emploi.php:37
+msgid "Dans son titre et son texte, {marque} est remplacé par le nom de la marque et {nb} par le nombre d'offres affichées. Exemple : « Code promo {marque} »."
 msgstr ""
 
-#: code-promo-sync.php:573
-msgid "Ajouter une nouvelle"
+#: admin/page-mode-emploi.php:38
+msgid "Chaque élément existe sous deux formes, au choix : un bloc de l'éditeur WordPress (cherchez « code promo » dans la liste des blocs) et un code court, à coller dans n'importe quel éditeur."
 msgstr ""
 
-#: code-promo-sync.php:574
-msgid "Ajouter une nouvelle marque"
+#: admin/page-mode-emploi.php:42
+msgid "Bloc"
 msgstr ""
 
-#: code-promo-sync.php:575
-msgid "Nouvelle marque"
+#: admin/page-mode-emploi.php:43
+msgid "Code court"
 msgstr ""
 
-#: code-promo-sync.php:577
-msgid "Voir la marque"
+#: admin/page-mode-emploi.php:44
+msgid "Ce qu'il affiche"
 msgstr ""
 
-#: code-promo-sync.php:578
-msgid "Toutes les marques"
+#: admin/page-mode-emploi.php:57
+msgid "Avec Elementor, Divi, WPBakery ou un autre constructeur de pages, utilisez son élément « Code court » (Shortcode) et collez-y le code court voulu."
 msgstr ""
 
-#: code-promo-sync.php:579
-msgid "Rechercher des marques"
+#: admin/page-mode-emploi.php:59
+msgid "3. Afficher des codes promo ailleurs sur le site"
 msgstr ""
 
-#: code-promo-sync.php:580
-msgid "Aucune marque trouvée."
+#: admin/page-mode-emploi.php:61
+msgid "Dans un article sur une marque :"
 msgstr ""
 
-#: code-promo-sync.php:581
-msgid "Aucune marque trouvée dans la corbeille."
+#: admin/page-mode-emploi.php:61
+msgid "Le nom à saisir est la fin de l'adresse de la page de la marque."
 msgstr ""
 
-#: includes/ajax-handler.php:68 includes/ajax-handler.php:72
-msgid "Permission refusée"
+#: admin/page-mode-emploi.php:62
+msgid "Sur la page d'accueil, pour faire découvrir les marques :"
 msgstr ""
 
-#: includes/ajax-handler.php:96
-msgid "Erreur lors de la mise à jour"
+#: admin/page-mode-emploi.php:63
+msgid "Dans l'en-tête, une colonne latérale ou le pied de page :"
 msgstr ""
 
-#: includes/ajax-handler.php:106 includes/ajax-handler.php:110
-msgid "Permission refusée."
+#: admin/page-mode-emploi.php:63
+msgid "Quand votre site n'a pas la marque cherchée, la recherche propose de la chercher sur codereduction.promo."
 msgstr ""
 
-#: includes/categories.php:12
-msgid "codes promo"
+#: admin/page-mode-emploi.php:66
+msgid "4. Régler l'apparence"
 msgstr ""
 
-#: includes/shortcodes.php:13 includes/shortcodes.php:239
-#: includes/shortcodes.php:304 includes/shortcodes.php:335
-msgid "Marque non spécifiée."
+#: admin/page-mode-emploi.php:67
+msgid "Par défaut, les offres suivent votre thème : même police, mêmes couleurs, mêmes boutons que le reste du site. Dans « Configuration », vous pouvez préférer vos propres couleurs (une couleur principale suffit), choisir entre liste et grille, arrondir plus ou moins les angles et changer le texte du bouton. L'aperçu montre le résultat avant d'enregistrer."
 msgstr ""
 
-#: includes/shortcodes.php:26 includes/shortcodes.php:251
-#: includes/shortcodes.php:317
-msgid "Marque non trouvée."
+#: admin/page-mode-emploi.php:69
+msgid "5. Ce qui se passe ensuite"
 msgstr ""
 
-#: includes/shortcodes.php:44
-msgid "Aucun code promo disponible pour cette marque."
+#: admin/page-mode-emploi.php:71
+msgid "Les offres se mettent à jour toutes seules une fois par jour. Seules les offres valables sont gardées ; chaque marque en affiche cinq au plus, suivies du lien vers toutes ses offres."
 msgstr ""
 
-#: includes/shortcodes.php:82
-msgid "Aucun code promo valide pour cette marque."
+#: admin/page-mode-emploi.php:72
+msgid "« Voir le code » ouvre l'offre sur codereduction.promo dans un nouvel onglet : le code promo s'y affiche, et le visiteur va chez le marchand depuis cette page."
 msgstr ""
 
-#: includes/shortcodes.php:91
-msgid "Essayez ces codes promo, certains peuvent toujours fonctionner."
+#: admin/page-mode-emploi.php:73
+msgid "Une marque qui n'a plus d'offre garde sa page et son adresse : la page propose alors de chercher ses offres sur codereduction.promo."
 msgstr ""
 
-#: includes/shortcodes.php:131
+#: admin/page-mode-emploi.php:74
+msgid "Dans « Liste des marques », vous pouvez renommer une marque, changer son adresse, la dépublier et lui écrire une description. La synchronisation ne revient jamais sur ces choix."
+msgstr ""
+
+#: admin/page-mode-emploi.php:75
+msgid "Désactiver l'extension n'efface rien. La supprimer efface ses marques, ses offres et ses réglages."
+msgstr ""
+
+#: admin/page-mode-emploi.php:78
+msgid "Des questions ?"
+msgstr ""
+
+#: admin/page-mode-emploi.php:80
+msgid "Écrivez-nous à"
+msgstr ""
+
+#: admin/page-mode-emploi.php:84
+msgid "Marques et logos"
+msgstr ""
+
+#: admin/page-mode-emploi.php:85
+msgid "Les marques et logos affichés appartiennent à leurs titulaires. Leur présence n'implique ni affiliation, ni autorisation, ni partenariat officiel avec ces marques. Les offres sont données à titre indicatif : les conditions qui font foi sont celles du marchand."
+msgstr ""
+
+#: admin/page-reglages.php:25
+msgid "Configuration de Code Promo Sync"
+msgstr ""
+
+#: admin/page-reglages.php:27
+msgid "Connexion à codereduction.promo"
+msgstr ""
+
+#. translators: %d: site number at codereduction.promo
+#: admin/page-reglages.php:33
+#, php-format
+msgid "Ce site est connecté (site n° %d)."
+msgstr ""
+
+#: admin/page-reglages.php:35
+msgid "Les offres se mettent à jour une fois par jour."
+msgstr ""
+
+#: admin/page-reglages.php:38
+msgid "Aucun compte ni mot de passe : codereduction.promo vérifie simplement que la demande vient bien de ce site, puis lui remet sa clé. Le site doit être en ligne et en https."
+msgstr ""
+
+#: admin/page-reglages.php:44
+msgid "Des codes promo à jour pour votre audience"
+msgstr ""
+
+#: admin/page-reglages.php:46
+msgid "Proposez à vos visiteurs des milliers de codes promo et de bons plans de grandes marques, directement sur votre site."
+msgstr ""
+
+#: admin/page-reglages.php:47
+msgid "Chaque marque a sa page à vos couleurs, avec son logo, ses offres et une recherche : de nouvelles pages pour votre site, sans rien écrire."
+msgstr ""
+
+#: admin/page-reglages.php:48
+msgid "Tout est automatique : les offres se mettent à jour chaque jour et les codes expirés sont retirés. Aucun compte à créer, rien à saisir."
+msgstr ""
+
+#: admin/page-reglages.php:50
+msgid "En connectant votre site : le bouton « Voir le code » et le lien vers les autres réductions de la marque ouvrent codereduction.promo dans un nouvel onglet. L'adresse de votre site, la version de l'extension et celle de WordPress sont transmises à codereduction.promo à la connexion, puis une fois par jour. Aucune donnée sur vos visiteurs n'est transmise."
+msgstr ""
+
+#: admin/page-reglages.php:53
+msgid "J'accepte et je veux proposer ces codes promo sur mon site."
+msgstr ""
+
+#: admin/page-reglages.php:56
+msgid "Reconnecter mon site"
+msgstr ""
+
+#: admin/page-reglages.php:64
+#: includes/types.php:303
+msgid "Page des marques"
+msgstr ""
+
+#: admin/page-reglages.php:67
+msgid "Page modèle"
+msgstr ""
+
+#: admin/page-reglages.php:70
+msgid "Sélectionnez une page"
+msgstr ""
+
+#: admin/page-reglages.php:76
+msgid "Modifier cette page"
+msgstr ""
+
+#: admin/page-reglages.php:78
+msgid "Créer la page automatiquement"
+msgstr ""
+
+#: admin/page-reglages.php:80
+msgid "Cette page sert de modèle à toutes les pages de marque : logo, offres, catégories, recherche. Modifiez-la comme n'importe quelle page, avec les blocs « Code Promo Sync » ou les codes courts du mode d'emploi."
+msgstr ""
+
+#: admin/page-reglages.php:84
+#: admin/page-reglages.php:93
+msgid "Titre (balise title)"
+msgstr ""
+
+#: admin/page-reglages.php:84
+msgid "{marque} : nom de la marque, {nb} : nombre d'offres affichées. Le mot qui suit {nb} s'accorde : « 1 code », « 5 codes ». Une marque sans offre n'affiche pas cette partie du titre."
+msgstr ""
+
+#: admin/page-reglages.php:85
+#: admin/page-reglages.php:94
+msgid "Description (meta description)"
+msgstr ""
+
+#: admin/page-reglages.php:85
+msgid "{marque} : nom de la marque, {nb} : nombre d'offres."
+msgstr ""
+
+#: admin/page-reglages.php:86
+msgid "Adresse des pages de marque"
+msgstr ""
+
+#: admin/page-reglages.php:86
+msgid "Exemple : avec « code-promo », la page d'une marque est /code-promo/nom-de-la-marque/. La changer change l'adresse de toutes les pages de marque."
+msgstr ""
+
+#: admin/page-reglages.php:90
+msgid "Pages de catégorie"
+msgstr ""
+
+#: admin/page-reglages.php:93
+#: admin/page-reglages.php:94
+msgid "{categorie} : nom de la catégorie."
+msgstr ""
+
+#: admin/page-reglages.php:95
+msgid "Adresse des pages de catégorie"
+msgstr ""
+
+#: admin/page-reglages.php:99
+msgid "Apparence"
+msgstr ""
+
+#: admin/page-reglages.php:104
+msgid "Style"
+msgstr ""
+
+#: admin/page-reglages.php:109
+msgid "Suivre mon thème"
+msgstr ""
+
+#: admin/page-reglages.php:111
+msgid "Les offres prennent la police, les couleurs et les boutons de votre thème, clair ou sombre. Rien à régler."
+msgstr ""
+
+#: admin/page-reglages.php:114
+msgid "Mes couleurs"
+msgstr ""
+
+#: admin/page-reglages.php:116
+msgid "Une couleur principale suffit : l'extension en tire toutes les autres. Vous pouvez ensuite retoucher chaque couleur."
+msgstr ""
+
+#: admin/page-reglages.php:121
+msgid "Couleur principale"
+msgstr ""
+
+#: admin/page-reglages.php:124
+msgid "Fond clair"
+msgstr ""
+
+#: admin/page-reglages.php:125
+msgid "Fond sombre"
+msgstr ""
+
+#: admin/page-reglages.php:126
+msgid "Changer la couleur principale ou le fond recalcule toutes les couleurs."
+msgstr ""
+
+#: admin/page-reglages.php:130
+msgid "Disposition des offres"
+msgstr ""
+
+#: admin/page-reglages.php:132
+msgid "Liste : une offre par ligne"
+msgstr ""
+
+#: admin/page-reglages.php:133
+msgid "Grille : des cartes côte à côte"
+msgstr ""
+
+#: admin/page-reglages.php:137
+msgid "Angles arrondis"
+msgstr ""
+
+#: admin/page-reglages.php:144
+msgid "Texte du bouton"
+msgstr ""
+
+#: admin/page-reglages.php:146
+#: includes/reglages.php:108
+msgid "Voir le code"
+msgstr ""
+
+#: admin/page-reglages.php:151
+msgid "Retoucher chaque couleur"
+msgstr ""
+
+#: admin/page-reglages.php:167
+msgid "Aperçu"
+msgstr ""
+
+#: admin/page-reglages.php:172
+msgid "10 % de remise sur votre commande"
+msgstr ""
+
+#: admin/page-reglages.php:173
+#: includes/affichage.php:137
 msgid "Expire le :"
 msgstr ""
 
-#: includes/shortcodes.php:131
-msgid "d/m/Y"
+#: admin/page-reglages.php:180
+msgid "Livraison offerte dès 50 € d'achat"
 msgstr ""
 
-#: includes/shortcodes.php:258
-msgid "Aucune catégorie associée à cette marque."
+#: admin/page-reglages.php:185
+#: includes/blocs.php:59
+msgid "Catégorie"
 msgstr ""
 
-#: includes/shortcodes.php:355
+#: admin/page-reglages.php:185
+msgid "Autre catégorie"
+msgstr ""
+
+#: admin/page-reglages.php:189
+msgid "mar"
+msgstr ""
+
+#: admin/page-reglages.php:189
+#: includes/affichage.php:233
+msgid "Rechercher une marque"
+msgstr ""
+
+#: admin/page-reglages.php:192
+#: admin/page-reglages.php:193
+msgid "Mar"
+msgstr ""
+
+#: admin/page-reglages.php:192
+msgid "que A"
+msgstr ""
+
+#: admin/page-reglages.php:193
+msgid "que B"
+msgstr ""
+
+#: admin/page-reglages.php:196
+msgid "Aperçu de la mise en page seulement : sur votre site, les offres prennent la police, les couleurs et les boutons de votre thème."
+msgstr ""
+
+#: admin/page-reglages.php:200
+msgid "Enregistrer les réglages"
+msgstr ""
+
+#: admin/page-reglages.php:224
+msgid "Offre : fond"
+msgstr ""
+
+#: admin/page-reglages.php:225
+msgid "Offre : bordure"
+msgstr ""
+
+#: admin/page-reglages.php:226
+msgid "Pastille : fond"
+msgstr ""
+
+#: admin/page-reglages.php:227
+msgid "Pastille : texte"
+msgstr ""
+
+#: admin/page-reglages.php:228
+msgid "Offre : titre"
+msgstr ""
+
+#: admin/page-reglages.php:229
+msgid "Offre : texte"
+msgstr ""
+
+#: admin/page-reglages.php:230
+msgid "Offre : date de fin"
+msgstr ""
+
+#: admin/page-reglages.php:231
+msgid "Bouton : fond"
+msgstr ""
+
+#: admin/page-reglages.php:232
+msgid "Bouton : texte"
+msgstr ""
+
+#: admin/page-reglages.php:233
+msgid "Bouton survolé : fond"
+msgstr ""
+
+#: admin/page-reglages.php:234
+msgid "Bouton survolé : texte"
+msgstr ""
+
+#: admin/page-reglages.php:235
+msgid "Catégorie : fond"
+msgstr ""
+
+#: admin/page-reglages.php:236
+msgid "Catégorie : texte"
+msgstr ""
+
+#: admin/page-reglages.php:237
+msgid "Catégorie survolée : fond"
+msgstr ""
+
+#: admin/page-reglages.php:238
+msgid "Catégorie survolée : texte"
+msgstr ""
+
+#: admin/page-reglages.php:239
+msgid "Recherche : fond"
+msgstr ""
+
+#: admin/page-reglages.php:240
+msgid "Recherche : texte"
+msgstr ""
+
+#: admin/page-reglages.php:241
+msgid "Recherche : bordure"
+msgstr ""
+
+#: admin/page-reglages.php:242
+msgid "Recherche : couleur d'accent"
+msgstr ""
+
+#: admin/page-reglages.php:243
+msgid "Recherche : résultat survolé"
+msgstr ""
+
+#: admin/page-suivi.php:21
+msgid "Terminée"
+msgstr ""
+
+#: admin/page-suivi.php:22
+msgid "Rien de nouveau"
+msgstr ""
+
+#: admin/page-suivi.php:23
+msgid "En cours"
+msgstr ""
+
+#: admin/page-suivi.php:24
+msgid "En attente"
+msgstr ""
+
+#: admin/page-suivi.php:25
+msgid "Clé non reconnue"
+msgstr ""
+
+#: admin/page-suivi.php:26
+msgid "Site suspendu"
+msgstr ""
+
+#: admin/page-suivi.php:27
+msgid "Version de l'extension trop ancienne"
+msgstr ""
+
+#: admin/page-suivi.php:28
+msgid "Plafond atteint"
+msgstr ""
+
+#: admin/page-suivi.php:29
+msgid "Offres pas encore prêtes"
+msgstr ""
+
+#: admin/page-suivi.php:30
+msgid "Erreur"
+msgstr ""
+
+#: admin/page-suivi.php:39
+msgid "Marques publiées sur ce site"
+msgstr ""
+
+#: admin/page-suivi.php:43
+msgid "Marques qui ont des offres en ce moment"
+msgstr ""
+
+#: admin/page-suivi.php:47
+msgid "Offres affichées"
+msgstr ""
+
+#: admin/page-suivi.php:51
+msgid "Dernière synchronisation"
+msgstr ""
+
+#: admin/page-suivi.php:53
+msgid "Aucune pour le moment"
+msgstr ""
+
+#: admin/page-suivi.php:63
+msgid "Prochaine synchronisation"
+msgstr ""
+
+#: admin/page-suivi.php:67
+msgid "Le site n'est pas connecté."
+msgstr ""
+
+#: admin/page-suivi.php:70
+msgid "(une fois par jour, à une heure propre à ce site)"
+msgstr ""
+
+#: admin/page-suivi.php:72
+msgid "Non planifiée : désactivez puis réactivez l'extension."
+msgstr ""
+
+#: admin/page-suivi.php:79
+msgid "Reprise des données de la version 1"
+msgstr ""
+
+#: admin/page-suivi.php:83
+msgid "Reprise des marques en cours."
+msgstr ""
+
+#. translators: %s: number of old promo codes deleted so far
+#: admin/page-suivi.php:86
+#, php-format
+msgid "Effacement des anciens codes promo en arrière-plan : %s effacés pour le moment."
+msgstr ""
+
+#. translators: %s: number of old promo codes deleted
+#: admin/page-suivi.php:89
+#, php-format
+msgid "Terminée : %s anciens codes promo effacés."
+msgstr ""
+
+#: admin/page-suivi.php:102
+msgid "Synchroniser maintenant"
+msgstr ""
+
+#: admin/page-suivi.php:103
+msgid "La synchronisation se fait toute seule chaque jour. Ce bouton sert après une première installation ; codereduction.promo limite le nombre de synchronisations par jour."
+msgstr ""
+
+#. translators: 1: element name, 2: brand slug typed by the site owner
+#: includes/affichage.php:85
+#, php-format
+msgid "%1$s : la marque « %2$s » n'existe pas sur ce site. Son nom à saisir est la fin de l'adresse de sa page."
+msgstr ""
+
+#. translators: %s: element name
+#: includes/affichage.php:89
+#, php-format
+msgid "%s : cet élément s'affiche sur chaque page de marque, avec la marque de la page."
+msgstr ""
+
+#: includes/affichage.php:117
+msgid "Codes promo de la marque"
+msgstr ""
+
+#: includes/affichage.php:124
+msgid "Aucun code promo valide pour cette marque."
+msgstr ""
+
+#. translators: %s: brand name
+#: includes/affichage.php:170
+#, php-format
+msgid "D'autres réductions %s vous attendent :"
+msgstr ""
+
+#. translators: 1: number of offers, 2: brand name
+#: includes/affichage.php:172
+#, php-format
+msgid "voir les %1$d codes promo et bons plans %2$s sur codereduction.promo"
+msgstr ""
+
+#. translators: %s: brand name
+#: includes/affichage.php:175
+#, php-format
+msgid "Voir les codes promo %s sur codereduction.promo"
+msgstr ""
+
+#. translators: %s: brand name
+#: includes/affichage.php:180
+#, php-format
+msgid "Chercher des codes promo %s sur codereduction.promo"
+msgstr ""
+
+#. translators: %s: searched words
+#: includes/affichage.php:217
+#, php-format
+msgid "Chercher « %s » sur codereduction.promo"
+msgstr ""
+
+#: includes/affichage.php:218
+msgid "Aucune marque trouvée"
+msgstr ""
+
+#. translators: %d: number of offers (one)
+#: includes/affichage.php:220
+#: includes/affichage.php:364
+#, php-format
+msgid "%d offre"
+msgstr ""
+
+#. translators: %d: number of offers (several)
+#. translators: %d: number of offers
+#: includes/affichage.php:222
+#: includes/affichage.php:364
+#, php-format
+msgid "%d offres"
+msgstr ""
+
+#: includes/affichage.php:290
+#: includes/blocs.php:131
 msgid "code promo"
+msgstr ""
+
+#: includes/affichage.php:297
+msgid "Toutes les catégories : elles arrivent avec la première synchronisation."
+msgstr ""
+
+#: includes/affichage.php:343
+msgid "Marques : elles arrivent avec la première synchronisation."
+msgstr ""
+
+#: includes/affichage.php:350
+msgid "Marques : aucune marque à afficher ici."
+msgstr ""
+
+#. translators: %d: number of promo codes
+#: includes/affichage.php:437
+#, php-format
+msgid "%d code promo"
+msgid_plural "%d codes promo"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/blocs.php:17
+#: includes/types.php:38
+#: includes/types.php:40
+msgid "Marque"
+msgstr ""
+
+#: includes/blocs.php:18
+msgid "Laissez vide sur la page modèle : la marque est celle de la page. Ailleurs, saisissez la fin de l'adresse de la page de la marque, par exemple « nike »."
+msgstr ""
+
+#: includes/blocs.php:24
+msgid "Les offres de la marque de la page, ou d'une marque de votre choix."
+msgstr ""
+
+#: includes/blocs.php:31
+msgid "Disposition"
+msgstr ""
+
+#: includes/blocs.php:33
+msgid "Celle des réglages"
+msgstr ""
+
+#: includes/blocs.php:34
+msgid "Liste"
+msgstr ""
+
+#: includes/blocs.php:35
+msgid "Grille"
+msgstr ""
+
+#: includes/blocs.php:42
+msgid "Un champ pour trouver la page d'une marque."
+msgstr ""
+
+#: includes/blocs.php:47
+msgid "Texte d'invite"
+msgstr ""
+
+#: includes/blocs.php:52
+msgid "Les marques qui ont le plus d'offres, ou celles d'une catégorie, avec leur logo."
+msgstr ""
+
+#: includes/blocs.php:57
+msgid "Nombre de marques"
+msgstr ""
+
+#: includes/blocs.php:60
+msgid "Laissez vide pour les marques qui ont le plus d'offres. Sinon, saisissez la fin de l'adresse de la catégorie, par exemple « mode »."
+msgstr ""
+
+#: includes/blocs.php:66
+msgid "Le logo de la marque de la page, ou d'une marque de votre choix."
+msgstr ""
+
+#: includes/blocs.php:72
+msgid "Largeur (pixels)"
+msgstr ""
+
+#: includes/blocs.php:77
+msgid "Les liens vers les catégories de la marque."
+msgstr ""
+
+#: includes/blocs.php:85
+msgid "Votre texte sur la marque, saisi dans « Liste des marques »."
+msgstr ""
+
+#: includes/blocs.php:93
+msgid "La liste de toutes les catégories de marques, qui se déplie au clic."
+msgstr ""
+
+#: includes/blocs.php:131
+msgid "marque"
+msgstr ""
+
+#: includes/blocs.php:143
+msgid "Réglages"
+msgstr ""
+
+#: includes/connexion.php:32
+msgid "Aucune demande de connexion en cours."
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: includes/connexion.php:60
+#, php-format
+msgid "codereduction.promo a répondu par une erreur (%d)."
+msgstr ""
+
+#: includes/connexion.php:95
+msgid "Impossible de préparer la demande de connexion sur ce serveur."
+msgstr ""
+
+#. translators: %s: technical error message
+#: includes/connexion.php:112
+#, php-format
+msgid "codereduction.promo est injoignable depuis ce site (%s). Réessayez dans quelques minutes."
+msgstr ""
+
+#: includes/reglages.php:44
+msgid "Code promo {marque} - {nb} codes"
+msgstr ""
+
+#: includes/reglages.php:46
+msgid "Découvrez les meilleurs codes promo pour {marque}."
+msgstr ""
+
+#: includes/reglages.php:48
+msgid "Codes promo - catégorie {categorie}"
+msgstr ""
+
+#: includes/reglages.php:50
+msgid "Découvrez les meilleurs codes promo pour la catégorie {categorie}."
+msgstr ""
+
+#: includes/synchronisation.php:78
+msgid "Ce site n'est pas connecté à codereduction.promo."
+msgstr ""
+
+#: includes/synchronisation.php:81
+msgid "La reprise des données de la version 1 n'est pas terminée. Réessayez dans une minute."
+msgstr ""
+
+#: includes/synchronisation.php:85
+msgid "La clé de ce site n'est plus reconnue : reconnectez-le depuis les réglages."
+msgstr ""
+
+#. translators: %s: date and time
+#: includes/synchronisation.php:90
+#, php-format
+msgid "codereduction.promo a demandé d'attendre : prochain essai possible le %s."
+msgstr ""
+
+#: includes/synchronisation.php:98
+msgid "Les marques du dernier export sont en cours de mise à jour."
+msgstr ""
+
+#: includes/synchronisation.php:101
+msgid "Une synchronisation est déjà en cours."
+msgstr ""
+
+#: includes/synchronisation.php:104
+msgid "Le nombre de synchronisations du jour est atteint. La prochaine se fera demain."
+msgstr ""
+
+#. translators: %s: technical error message
+#: includes/synchronisation.php:117
+#, php-format
+msgid "codereduction.promo est injoignable (%s). Nouvel essai demain."
+msgstr ""
+
+#: includes/synchronisation.php:123
+msgid "Aucun changement depuis la dernière synchronisation."
+msgstr ""
+
+#: includes/synchronisation.php:148
+msgid "La réponse de codereduction.promo est illisible. Nouvel essai demain."
+msgstr ""
+
+#. translators: 1: number of brands, 2: number of offers
+#: includes/synchronisation.php:185
+#: includes/synchronisation.php:343
+#, php-format
+msgid "Synchronisation terminée : %1$d marques, %2$d offres."
+msgstr ""
+
+#: includes/synchronisation.php:186
+msgid "Offres reçues. Les marques se mettent à jour par tranches, dans les minutes qui viennent."
+msgstr ""
+
+#: includes/types.php:17
+#: includes/types.php:27
+msgid "Catégories de marques"
+msgstr ""
+
+#: includes/types.php:18
+msgid "Catégorie de marque"
+msgstr ""
+
+#: includes/types.php:19
+msgid "Rechercher une catégorie"
+msgstr ""
+
+#: includes/types.php:21
+msgid "Catégorie parente"
+msgstr ""
+
+#: includes/types.php:22
+msgid "Catégorie parente :"
+msgstr ""
+
+#: includes/types.php:23
+msgid "Modifier la catégorie"
+msgstr ""
+
+#: includes/types.php:24
+msgid "Mettre à jour la catégorie"
+msgstr ""
+
+#: includes/types.php:25
+msgid "Ajouter une nouvelle catégorie"
+msgstr ""
+
+#: includes/types.php:26
+msgid "Nom de la nouvelle catégorie"
+msgstr ""
+
+#: includes/types.php:37
+#: includes/types.php:39
+msgid "Marques"
+msgstr ""
+
+#: includes/types.php:41
+msgid "Ajouter une nouvelle"
+msgstr ""
+
+#: includes/types.php:42
+msgid "Ajouter une nouvelle marque"
+msgstr ""
+
+#: includes/types.php:43
+msgid "Nouvelle marque"
+msgstr ""
+
+#: includes/types.php:44
+msgid "Modifier la marque"
+msgstr ""
+
+#: includes/types.php:45
+msgid "Voir la marque"
+msgstr ""
+
+#: includes/types.php:46
+msgid "Toutes les marques"
+msgstr ""
+
+#: includes/types.php:47
+msgid "Rechercher des marques"
+msgstr ""
+
+#: includes/types.php:48
+msgid "Aucune marque trouvée."
+msgstr ""
+
+#: includes/types.php:49
+msgid "Aucune marque trouvée dans la corbeille."
+msgstr ""
+
+#. translators: {marque} is a placeholder replaced by the brand name: keep it as is
+#: includes/types.php:257
+msgid "Code promo {marque}"
 msgstr ""

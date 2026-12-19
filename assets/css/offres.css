@@ -1,0 +1,333 @@
+/*
+ * Offres, catégories et marques de Code Promo Sync.
+ *
+ * Tout hérite du thème du site : police, taille et couleur du texte. Les couleurs ne sont fixées que si le site a
+ * choisi « Mes couleurs » dans Code Promo Sync > Configuration : elles arrivent alors par les variables --cps-*,
+ * et chaque règle ci-dessous a une valeur de repli qui suit le thème (clair ou sombre).
+ * Les tailles sont en em : elles suivent la taille du texte de l'endroit où le code court est placé.
+ * La mise en page n'utilise aucune largeur d'écran : les éléments passent à la ligne quand la place manque, ce qui
+ * tient aussi bien dans une page large que dans une colonne latérale.
+ */
+.cpsfc,
+.cpsfc *,
+.cpsfc *::before,
+.cpsfc *::after {
+    box-sizing: border-box;
+}
+.cpsfc {
+    --cpsfc-trait: var(--cps-active-border-color, rgba(128, 128, 128, 0.35));
+    --cpsfc-voile: var(--cps-active-ico-bg-color, rgba(128, 128, 128, 0.14));
+    font: inherit;
+    line-height: 1.4;
+    text-align: start;
+}
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+    .cpsfc {
+        --cpsfc-trait: var(--cps-active-border-color, color-mix(in srgb, currentColor 22%, transparent));
+        --cpsfc-voile: var(--cps-active-ico-bg-color, color-mix(in srgb, currentColor 9%, transparent));
+    }
+}
+
+/* ---------- offres ---------- */
+.cpsfc-offres {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75em;
+    margin: 1.25em 0;
+    padding: 0;
+}
+.cpsfc-offres .cpsfc-offre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75em 1em;
+    margin: 0;
+    padding: 0.9em 1em;
+    color: var(--cps-active-text-color, inherit);
+    background: var(--cps-active-bg-color, transparent);
+    border: 1px solid var(--cpsfc-trait);
+    border-radius: var(--cpsfc-rayon, 8px);
+}
+.cpsfc-offres .cpsfc-pastille {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 3.4em;
+    height: 3.4em;
+    padding: 0 0.45em;
+    font-size: 1.05em;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--cps-active-ico-text-color, inherit);
+    background: var(--cpsfc-voile);
+    border-radius: calc(var(--cpsfc-rayon, 8px) * 0.75);
+}
+.cpsfc-offres .cpsfc-offre__texte {
+    flex: 1 1 11em;
+    min-width: 0;
+}
+.cpsfc-offres .cpsfc-offre__titre {
+    margin: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    color: var(--cps-active-title-color, inherit);
+}
+.cpsfc-offres .cpsfc-offre__fin {
+    margin: 0.25em 0 0;
+    font-size: 0.85em;
+    color: var(--cps-active-text-expire-color, inherit);
+}
+.cpsfc--theme .cpsfc-offre__fin {
+    opacity: 0.7;
+}
+.cpsfc-offres .cpsfc-bouton {
+    flex: 0 0 auto;
+    /* le style des boutons de WordPress (bloc Bouton) impose « height: 100% », qui étire le bouton sur toute la ligne */
+    height: auto;
+    margin: 0;
+    margin-inline-start: auto;
+    text-align: center;
+    text-decoration: none !important;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* « Mes couleurs » : le bouton est entièrement dessiné par l'extension */
+.cpsfc--couleurs .cpsfc-bouton {
+    display: inline-block;
+    padding: 0.6em 1.15em;
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--cps-active-button-text-color, #333) !important;
+    background: var(--cps-active-button-bg-color, #cbecff);
+    border: 0;
+    border-radius: calc(var(--cpsfc-rayon, 8px) * 0.75);
+    box-shadow: none;
+    transition: background-color 0.15s, color 0.15s;
+}
+.cpsfc--couleurs .cpsfc-bouton:hover,
+.cpsfc--couleurs .cpsfc-bouton:focus {
+    color: var(--cps-active-button-text-color-hover, #333) !important;
+    background: var(--cps-active-button-bg-color-hover, #98d3f5);
+}
+
+/*
+ * « Suivre mon thème » : le bouton porte les classes de bouton de WordPress (wp-element-button,
+ * wp-block-button__link), que les thèmes habillent. Ces règles de repli ont une priorité nulle (:where) : elles ne
+ * servent que si le thème ne prévoit rien.
+ */
+:where(.cpsfc--theme .cpsfc-bouton) {
+    display: inline-block;
+    padding: 0.6em 1.15em;
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: calc(var(--cpsfc-rayon, 8px) * 0.75);
+}
+
+/* disposition en grille : des cartes côte à côte, deux ou trois selon la largeur, une seule dans une colonne étroite */
+.cpsfc-offres.cpsfc--grille {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(12.5em, 30%)), 1fr));
+}
+.cpsfc--grille .cpsfc-offre {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+}
+.cpsfc--grille .cpsfc-offre__texte {
+    flex: 1 1 auto;
+    width: 100%;
+}
+.cpsfc--grille .cpsfc-bouton {
+    align-self: stretch;
+    margin-inline-start: 0;
+}
+
+.cpsfc-toutes-offres {
+    margin: 1.25em 0;
+    font-weight: 600;
+    text-align: center;
+}
+.cpsfc-vide {
+    margin: 1.25em 0;
+}
+
+/* ---------- catégories de la marque ---------- */
+.cpsfc.cpsfc-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin: 1.25em 0;
+    padding: 0;
+    list-style: none;
+}
+.cpsfc.cpsfc-categories li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.cpsfc.cpsfc-categories li::before,
+.cpsfc.cpsfc-categories li::marker {
+    content: none;
+}
+.cpsfc.cpsfc-categories a {
+    display: inline-block;
+    padding: 0.35em 0.9em;
+    font-size: 0.9em;
+    line-height: 1.4;
+    text-decoration: none !important;
+    color: var(--cps-categorie-text-color, inherit);
+    background: var(--cps-categorie-bg-color, var(--cpsfc-voile));
+    border-radius: 999px;
+    transition: background-color 0.15s, color 0.15s;
+}
+.cpsfc.cpsfc-categories a:hover,
+.cpsfc.cpsfc-categories a:focus {
+    color: var(--cps-categorie-text-color-hover, inherit);
+    background: var(--cps-categorie-bg-color-hover, var(--cpsfc-trait));
+}
+
+/* ---------- toutes les catégories (liste dépliable, sans script) ---------- */
+details.cpsfc-liste-categories {
+    max-width: 30em;
+    margin: 1.25em 0;
+    border: 1px solid var(--cpsfc-trait);
+    border-radius: var(--cpsfc-rayon, 8px);
+}
+details.cpsfc-liste-categories summary {
+    padding: 0.7em 1em;
+    font-weight: 600;
+    cursor: pointer;
+}
+details.cpsfc-liste-categories ul {
+    max-height: 18em;
+    margin: 0;
+    padding: 0.25em 0.5em 0.5em;
+    overflow-y: auto;
+    list-style: none;
+    border-top: 1px solid var(--cpsfc-trait);
+}
+details.cpsfc-liste-categories li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+details.cpsfc-liste-categories li::before,
+details.cpsfc-liste-categories li::marker {
+    content: none;
+}
+details.cpsfc-liste-categories a {
+    display: block;
+    padding: 0.4em 0.5em;
+    text-decoration: none;
+    border-radius: calc(var(--cpsfc-rayon, 8px) * 0.5);
+}
+details.cpsfc-liste-categories a:hover,
+details.cpsfc-liste-categories a:focus {
+    background: var(--cpsfc-voile);
+}
+
+/* ---------- logo de la marque ---------- */
+.cpsfc.cpsfc-logo-marque {
+    margin: 0 0 1em;
+}
+.cpsfc.cpsfc-logo-marque img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+/* ---------- grille de marques ([liste_marques]) ---------- */
+.cpsfc.cpsfc-marques {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5em), 1fr));
+    gap: 0.75em;
+    margin: 1.25em 0;
+    padding: 0;
+    list-style: none;
+}
+.cpsfc.cpsfc-marques li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.cpsfc.cpsfc-marques li::before,
+.cpsfc.cpsfc-marques li::marker {
+    content: none;
+}
+.cpsfc.cpsfc-marques a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5em;
+    height: 100%;
+    padding: 0.9em 0.6em;
+    text-align: center;
+    text-decoration: none !important;
+    color: var(--cps-active-title-color, inherit);
+    background: var(--cps-active-bg-color, transparent);
+    border: 1px solid var(--cpsfc-trait);
+    border-radius: var(--cpsfc-rayon, 8px);
+    transition: border-color 0.15s, transform 0.15s;
+}
+.cpsfc.cpsfc-marques a:hover,
+.cpsfc.cpsfc-marques a:focus {
+    border-color: currentColor;
+    transform: translateY(-2px);
+}
+.cpsfc.cpsfc-marques .cpsfc-marque__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 4em;
+    padding: 0.35em;
+    background: #fff;
+    border-radius: calc(var(--cpsfc-rayon, 8px) * 0.5);
+}
+.cpsfc.cpsfc-marques .cpsfc-marque__logo img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    margin: 0;
+    object-fit: contain;
+}
+.cpsfc.cpsfc-marques .cpsfc-marque__nom {
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+.cpsfc.cpsfc-marques .cpsfc-marque__nb {
+    margin-top: auto;
+    font-size: 0.8em;
+    opacity: 0.7;
+}
+
+/* ---------- indication dans l'éditeur, là où l'élément dépend de la marque de la page ---------- */
+.cpsfc-indication {
+    margin: 0.5em 0;
+    padding: 0.9em 1em;
+    font-size: 0.9em;
+    border: 1px dashed var(--cpsfc-trait);
+    border-radius: var(--cpsfc-rayon, 8px);
+    opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cpsfc *,
+    .cpsfc.cpsfc-marques a {
+        transition: none !important;
+    }
+    .cpsfc.cpsfc-marques a:hover,
+    .cpsfc.cpsfc-marques a:focus {
+        transform: none;
+    }
+}

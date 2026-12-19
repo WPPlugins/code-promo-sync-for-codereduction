@@ -1,0 +1,104 @@
+/* Pages d'administration de Code Promo Sync */
+.cpsfc-admin .cpsfc-ok {
+    color: #00a32a;
+}
+.cpsfc-admin .cpsfc-accord {
+    max-width: 800px;
+    padding: 4px 16px 12px;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-left: 4px solid #2271b1;
+}
+.cpsfc-admin .cpsfc-accord ul {
+    list-style: disc;
+    margin-left: 20px;
+}
+.cpsfc-admin .cpsfc-couleurs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+}
+.cpsfc-admin .cpsfc-couleurs .form-table {
+    width: auto;
+    margin-top: 0;
+}
+.cpsfc-admin .cpsfc-couleurs .form-table th,
+.cpsfc-admin .cpsfc-couleurs .form-table td {
+    padding: 6px 10px 6px 0;
+}
+.cpsfc-admin .cpsfc-apparence {
+    flex: 1 1 420px;
+    max-width: 640px;
+}
+.cpsfc-admin .cpsfc-apparence > .form-table th {
+    width: 170px;
+    padding-top: 10px;
+}
+.cpsfc-admin .cpsfc-apparence fieldset p.description {
+    margin: 2px 0 10px 24px;
+}
+.cpsfc-admin .cpsfc-apparence input[type="color"] {
+    margin-right: 12px;
+    vertical-align: middle;
+}
+.cpsfc-admin .cpsfc-apparence input[type="range"] {
+    width: 200px;
+    vertical-align: middle;
+}
+.cpsfc-admin .cpsfc-detail-couleurs {
+    margin-top: 8px;
+}
+.cpsfc-admin .cpsfc-detail-couleurs summary {
+    font-weight: 600;
+    cursor: pointer;
+}
+.cpsfc-admin .cpsfc-detail-couleurs .form-table {
+    margin-top: 8px;
+}
+.cpsfc-admin .cpsfc-masque {
+    display: none;
+}
+.cpsfc-admin .cpsfc-apercu {
+    position: sticky;
+    top: 50px;
+    flex: 0 1 440px;
+    max-width: 100%;
+    padding: 4px 20px 16px;
+    font-size: 15px;
+    color: #1e1e1e;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 6px;
+}
+.cpsfc-admin .cpsfc-apercu.cpsfc-apercu-sombre {
+    color: #f0f0f1;
+    background: #1f2329;
+    border-color: #1f2329;
+}
+.cpsfc-admin .cpsfc-apercu.cpsfc-apercu-sombre .description {
+    color: #c3c4c7;
+}
+.cpsfc-admin .cpsfc-suivi {
+    max-width: 900px;
+    margin-top: 16px;
+}
+.cpsfc-admin .cpsfc-suivi th {
+    width: 320px;
+    font-weight: 600;
+}
+.cpsfc-admin .cpsfc-logo {
+    max-width: 80px;
+    height: auto;
+}
+.cpsfc-admin .cpsfc-marque-formulaire {
+    max-width: 900px;
+}
+
+.cpsfc-admin .cpsfc-elements {
+    max-width: 1000px;
+    margin: 12px 0;
+}
+.cpsfc-admin .cpsfc-elements code {
+    white-space: nowrap;
+}
